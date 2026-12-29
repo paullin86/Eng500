@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>國小500英文單字複習小幫手</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Sticker palette */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #efe5fa;
+      --tertiary: #0096cc;
+      --tertiary-container: #dff5fd;
+      --on-tertiary-container: #124860;
+      --error: #c53030;
+      --error-container: #fdeaea;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1f7a4d;
+      --positive-container: #e0f5ea;
+      --warning: #b85d00;
+      --warning-container: #fff2df;
+      --focus: #c2207f;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'DM Sans', sans-serif;
+
+      /* Enlarged kid-friendly type scale */
+      --display-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.6vw, 1.75rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.35rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+      --label-size: 0.875rem;
+
+      /* Shape */
+      --rounded: 1.125rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.16);
+      --shadow-pink-deep: 0 10px 26px rgb(224 64 160 / 0.28);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.16);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.16);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-3px);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Navigation & Hero Bar */
+    .top-nav {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg) var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .nav-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .title-group h1 em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .title-subtitle {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    .total-pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-pill.is-primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+
+    .control-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 220px;
+    }
+    .control-field label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .control-input, .control-select {
+      min-height: 46px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-lg);
+      font-size: 1rem;
+      font-weight: 500;
+      transition: border-color var(--dur-short) var(--ease-out);
+    }
+    .control-select {
+      padding-right: var(--space-xl);
+    }
+    .control-input:focus, .control-select:focus {
+      border-color: var(--primary);
+    }
+
+    .toggle-btn {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-lg);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-in-out), border-color var(--dur-short) var(--ease-in-out);
+    }
+    .toggle-btn:hover {
+      transform: var(--pop-scale);
+    }
+    .toggle-btn.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .toggle-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: var(--rounded-full);
+      background: var(--outline-variant);
+      transition: background-color var(--dur-short) var(--ease-in-out);
+    }
+    .toggle-btn.is-active .toggle-dot {
+      background: var(--on-primary);
+    }
+
+    .section-jump-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .btn-soft {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .btn-soft:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn-positive {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .btn-warning {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    /* Section Titles */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .section-header h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+    }
+    .section-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 1rem;
+    }
+
+    /* Progress Dashboard Panel */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .metric-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .metric-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .metric-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .metric-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .metric-value {
+      font-size: clamp(2rem, 1.5rem + 1.2vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-value.is-accent { color: var(--primary); }
+    .metric-sub {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .review-queue-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .queue-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .queue-chip {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+    }
+    .queue-chip:hover {
+      transform: var(--pop-scale);
+      background: var(--primary-container);
+    }
+
+    /* Word Cards Section */
+    .cards-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      margin-bottom: var(--space-lg);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .word-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .word-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .word-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .word-card.is-mastered {
+      background: var(--positive-container);
+    }
+
+    .word-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--rounded-full);
+      padding: 0.25rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .tag-cat {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .tag-pos {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .tag-adv {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+    .tag-status-done {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .word-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .word-en {
+      margin: 0;
+      font-family: 'DM Sans', var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.85rem, 1.4rem + 1vw, 2.35rem);
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .word-ipa {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.05rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .speak-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      border: none;
+      background: var(--surface-container);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+    }
+    .speak-btn:hover {
+      transform: var(--pop-scale);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .zh-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .zh-meaning {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0;
+    }
+    .zh-masked-tip {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .example-box {
+      display: grid;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border-radius: var(--rounded);
+    }
+    .ex-en {
+      margin: 0;
+      font-family: 'DM Sans', var(--font-body);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .ex-zh {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--on-surface-variant);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: auto;
+      padding-top: var(--space-xs);
+    }
+    .card-actions .btn {
+      flex: 1 1 130px;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.95rem;
+    }
+
+    /* Pagination */
+    .pagination-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .page-info {
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Quiz Section */
+    .quiz-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+    }
+    .seg-btn {
+      min-height: 44px;
+      border: none;
+      background: transparent;
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-lg);
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    .seg-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .quiz-prompt-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      text-align: left;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-question-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .quiz-question-word {
+      margin: 0;
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.85rem);
+      font-weight: 900;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .quiz-opt-btn {
+      min-height: 60px;
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+      background: var(--surface-container);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback.is-ok {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .quiz-feedback.is-bad {
+      background: var(--warning-container);
+      color: var(--on-surface);
+    }
+    .quiz-feedback-title {
+      margin: 0;
+      font-weight: 900;
+      font-size: 1.2rem;
+    }
+    .quiz-feedback p {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .empty-state {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      text-align: center;
+      box-shadow: var(--shadow-sky);
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+
+    .source-footer {
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+      padding: var(--space-md) 0 var(--space-xl) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .top-nav, .quiz-panel { padding: var(--space-lg); }
+      .nav-controls { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- 1. 頂部導覽列 -->
+    <header class="top-nav">
+      <div class="nav-header">
+        <div class="title-group">
+          <h1>國小英文單字<em>複習小幫手</em></h1>
+          <p class="title-subtitle">收錄國小300字與高頻擴充字彙，搭配生活例句與隨堂測驗，每天練習更輕鬆。</p>
+        </div>
+        <div class="total-pill-group">
+          <span class="stat-pill is-primary" id="total-count-pill">單字總數：500 字</span>
+          <span class="stat-pill" id="filtered-count-pill">目前顯示：500 字</span>
+        </div>
+      </div>
+
+      <div class="nav-controls">
+        <div class="control-field">
+          <label for="category-select">主題分類篩選</label>
+          <select id="category-select" class="control-select" onchange="onCategoryChange(this.value)"></select>
+        </div>
+
+        <div class="control-field">
+          <label for="search-input">搜尋單字或中文</label>
+          <input id="search-input" type="text" class="control-input" placeholder="輸入英文或中文關鍵字" oninput="onSearchChange(this.value)">
+        </div>
+
+        <button type="button" id="unmastered-toggle" class="toggle-btn" onclick="toggleUnmasteredOnly()" aria-pressed="false">
+          <span class="toggle-dot" aria-hidden="true"></span>
+          <span>只看還沒熟的字</span>
+        </button>
+      </div>
+
+      <div class="section-jump-row">
+        <button type="button" class="btn btn-soft" onclick="jumpToSection('progress-section')">複習進度面板</button>
+        <button type="button" class="btn btn-soft" onclick="jumpToSection('cards-section')">單字卡片區</button>
+        <button type="button" class="btn btn-primary" onclick="jumpToSection('quiz-section')">開始隨堂小測驗</button>
+      </div>
+    </header>
+
+    <!-- 4. 複習進度面板 -->
+    <section id="progress-section" aria-labelledby="progress-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="progress-heading">複習進度面板</h2>
+          <p class="section-desc">記錄你已經記住的單字比例，自動整理待複習清單與今天的練習建議。</p>
+        </div>
+        <button type="button" id="reset-progress-btn" class="btn btn-quiet" onclick="handleResetProgress(this)">重設學習紀錄</button>
+      </div>
+
+      <div class="progress-grid">
+        <div class="metric-card">
+          <span class="metric-label">已掌握比例</span>
+          <div class="metric-value is-accent" id="metric-rate">0%</div>
+          <p class="metric-sub" id="metric-rate-detail">已記住 0 字，總共 500 字。</p>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">待複習字數</span>
+          <div class="metric-value" id="metric-unmastered">500 字</div>
+          <p class="metric-sub" id="metric-review-flag">標記再複習一次：0 字。</p>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">今天建議再練組數</span>
+          <div class="metric-value" id="metric-sets">50 組</div>
+          <p class="metric-sub" id="metric-sets-detail">每組 10 個單字，今天先完成 1 到 2 組就很棒。</p>
+        </div>
+      </div>
+
+      <div class="review-queue-panel">
+        <div class="section-header" style="margin-bottom: 0;">
+          <div>
+            <h3 style="margin: 0; font-size: var(--subhead-size);">待複習清單</h3>
+            <p class="section-desc" id="queue-desc">點選下方單字，可以立刻跳到該字卡片或啟動測驗。</p>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="quizFromPending()">用待複習字出題</button>
+        </div>
+        <div id="pending-list-chips" class="queue-chips"></div>
+      </div>
+    </section>
+
+    <!-- 2. 單字卡片區 -->
+    <section id="cards-section" aria-labelledby="cards-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="cards-heading">單字卡片區</h2>
+          <p class="section-desc">先看英文與生活例句，需要時可以遮住中文自我測試，熟了就按已記住。</p>
+        </div>
+      </div>
+
+      <div class="cards-toolbar">
+        <div class="badge-row">
+          <button type="button" id="global-mask-btn" class="toggle-btn" onclick="toggleGlobalMask()" aria-pressed="false">
+            <span class="toggle-dot" aria-hidden="true"></span>
+            <span>全部遮住中文自我測試</span>
+          </button>
+        </div>
+        <div class="badge-row">
+          <span class="page-info" id="cards-range-label">第 1 到 12 字</span>
+        </div>
+      </div>
+
+      <div id="cards-container" class="card-grid"></div>
+
+      <div class="pagination-bar" id="pagination-bar">
+        <button type="button" class="btn btn-soft" id="prev-page-btn" onclick="changePage(-1)">上一頁</button>
+        <span class="page-info" id="page-indicator">第 1 頁，共 1 頁</span>
+        <button type="button" class="btn btn-soft" id="next-page-btn" onclick="changePage(1)">下一頁</button>
+      </div>
+    </section>
+
+    <!-- 3. 隨堂小測驗區 -->
+    <section id="quiz-section" aria-labelledby="quiz-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="quiz-heading">隨堂小測驗區</h2>
+          <p class="section-desc">依照目前篩選的主題出題，答錯時會顯示該字的例句與提示幫助記憶。</p>
+        </div>
+      </div>
+
+      <div class="quiz-panel">
+        <div class="quiz-mode-bar">
+          <div class="segmented" role="group" aria-label="測驗模式切換">
+            <button type="button" id="mode-en-zh" class="seg-btn is-active" onclick="setQuizMode('en-to-zh')">選擇題：看英文選中文</button>
+            <button type="button" id="mode-zh-en" class="seg-btn" onclick="setQuizMode('zh-to-en')">選擇題：看中文選英文</button>
+          </div>
+          <div class="badge-row">
+            <span class="stat-pill" id="quiz-score-pill">本次答對：0 題，已作答：0 題</span>
+            <button type="button" class="btn btn-secondary" onclick="nextQuizQuestion()">換下一題</button>
+          </div>
+        </div>
+
+        <div id="quiz-body"></div>
+        <div id="quiz-feedback-area"></div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <span>資料來源：國小300字擴充500字彙表，依26個主題分類整理。</span>
+      <span>提示：所有學習紀錄會自動保存，下次開啟可接著練習。</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const CATEGORIES = [
+      `家人`, `問候語`, `人物`, `學用品`, `身體部位`, `食物`, `數字`, `地方`, `三餐`, `動物`,
+      `顏色`, `動詞`, `衣物`, `形容詞`, `學科`, `運動`, `交通工具`, `職業`, `人稱`, `四季`,
+      `月份`, `疑問詞`, `星期`, `介係詞`, `感覺`, `其他`
+    ];
+
+    /* [id, word, catIdx, isAdv(0|1), pos, ipa, zh, exEn, exZh] */
+    const RAW_WORDS = [
+      [1,`father`,0,0,`名詞`,`/ˈfɑːðər/`,`父親，爸爸`,`My father reads a book with me.`,`我的爸爸和我一起看書。`],
+      [2,`mother`,0,0,`名詞`,`/ˈmʌðər/`,`母親，媽媽`,`My mother cooks dinner every evening.`,`我媽媽每天晚上煮晚餐。`],
+      [3,`dad`,0,0,`名詞`,`/dæd/`,`爸爸`,`Dad, can you help me with my homework?`,`爸爸，你能幫我做功課嗎？`],
+      [4,`mom`,0,0,`名詞`,`/mɑːm/`,`媽媽`,`My mom is a kind teacher.`,`我媽媽是一位親切的老師。`],
+      [5,`grandfather`,0,0,`名詞`,`無音標`,`祖父`,`My grandfather is very kind.`,`我的祖父非常親切。`],
+      [6,`grandmother`,0,0,`名詞`,`/ˈɡrændmʌðər/`,`祖母，奶奶，外婆`,`My grandmother lives with us.`,`我的奶奶和我們住在一起。`],
+      [7,`grandma`,0,0,`名詞`,`無音標`,`奶奶`,`I visit my grandma on Sundays.`,`我星期天去探望奶奶。`],
+      [8,`grandpa`,0,0,`名詞`,`無音標`,`爺爺`,`Grandpa likes to read books at home.`,`爺爺喜歡在家看書。`],
+      [9,`brother`,0,0,`名詞`,`/ˈbrʌðər/`,`哥哥，弟弟`,`My brother is older than me.`,`我的哥哥年紀比我大。`],
+      [10,`sister`,0,0,`名詞`,`/ˈsɪstər/`,`姊姊，妹妹`,`My sister likes to draw animals.`,`我妹妹喜歡畫動物。`],
+      [11,`family`,0,0,`名詞`,`/ˈfæməli/`,`家庭，家人`,`I love spending time with my family.`,`我喜歡和家人一起度過時光。`],
+      [12,`parent`,0,0,`名詞`,`/ˈpɛrənt/`,`父親或母親，家長`,`My parents take me to school.`,`我的父母帶我去上學。`],
+      [13,`son`,0,0,`名詞`,`/sʌn/`,`兒子`,`My uncle has one son and one daughter.`,`我的叔叔有一個兒子和一個女兒。`],
+      [14,`daughter`,0,0,`名詞`,`/ˈdɔːtər/`,`女兒`,`My aunt has a lovely daughter.`,`我的阿姨有一個可愛的女兒。`],
+      [15,`uncle`,0,0,`名詞`,`/ˈʌŋkəl/`,`叔叔，伯父，舅舅`,`My uncle plays baseball with me.`,`我叔叔和我一起打棒球。`],
+      [16,`aunt`,0,0,`名詞`,`/ɑːnt/`,`阿姨，姑媽，嬸嬸`,`My aunt gave me a birthday card.`,`我阿姨送給我一張生日卡片。`],
+      [17,`cousin`,0,0,`名詞`,`/ˈkʌzən/`,`堂兄弟姊妹，表兄弟姊妹`,`I play games with my cousin on weekends.`,`我週末會和表哥一起玩遊戲。`],
+      [18,`husband`,0,1,`名詞`,`/ˈhʌzbənd/`,`丈夫`,`My aunt and her husband live near the park.`,`我阿姨和她的丈夫住在公園附近。`],
+      [19,`wife`,0,1,`名詞`,`/waɪf/`,`妻子`,`My uncle and his wife cook dinner together.`,`我叔叔和他的妻子一起煮晚餐。`],
+
+      [20,`afternoon`,1,0,`名詞`,`/ˌæf.tərˈnuːn/`,`下午`,`I have an art class this afternoon.`,`我今天下午有一堂美術課。`],
+      [21,`evening`,1,0,`名詞`,`/ˈiːvnɪŋ/`,`傍晚，晚上`,`I usually walk my dog in the evening.`,`我通常在傍晚去遛狗。`],
+      [22,`fine`,1,0,`形容詞，名詞`,`/faɪn/`,`美好的，健康的，晴朗的`,`I am fine, thank you.`,`我很好，謝謝你。`],
+      [23,`good`,1,0,`形容詞`,`/ɡʊd/`,`好的，擅長的，善良的`,`This is a good book for kids.`,`這是一本適合小朋友的好書。`],
+      [24,`goodbye`,1,0,`感嘆詞，名詞`,`無音標`,`再見`,`She waved her hand and said goodbye.`,`她揮揮手說再見。`],
+      [25,`hello`,1,0,`感嘆詞`,`/həˈloʊ/`,`哈囉，你好`,`Hello, how are you today?`,`哈囉，你今天好嗎？`],
+      [26,`morning`,1,0,`名詞`,`/ˈmɔːrnɪŋ/`,`早上，上午`,`Good morning, everyone.`,`大家早安。`],
+      [27,`night`,1,0,`名詞`,`/naɪt/`,`晚上，夜晚`,`I brush my teeth and sleep at night.`,`我晚上刷牙並上床睡覺。`],
+      [28,`thank`,1,0,`動詞`,`/θæŋk/`,`謝謝，感謝`,`Thank you for your help.`,`謝謝你的幫忙。`],
+      [29,`welcome`,1,0,`名詞，動詞，形容詞`,`/ˈwɛlkəm/`,`歡迎，受歡迎的`,`Welcome to our classroom.`,`歡迎來到我們的教室。`],
+      [30,`please`,1,0,`副詞，感嘆詞`,`/pliːz/`,`請`,`Please sit down and open your book.`,`請坐下並打開你的書。`],
+      [31,`excuse`,1,0,`動詞，名詞`,`/ɪkˈskjuz/`,`原諒，藉口`,`Excuse me, where is the library?`,`不好意思，請問圖書館在哪裡？`],
+
+      [32,`girl`,2,0,`名詞`,`/ɡɜːrl/`,`女孩，女兒`,`The little girl is playing in the park.`,`那個小女孩正在公園裡玩。`],
+      [33,`boy`,2,0,`名詞`,`/bɔɪ/`,`男孩`,`The boy is riding a bike.`,`那個男孩正在騎腳踏車。`],
+      [34,`student`,2,0,`名詞`,`/ˈstuː.dənt/`,`學生`,`He is a smart student in my class.`,`他是我們班上聰明的學生。`],
+      [35,`classmate`,2,0,`名詞`,`無音標`,`同學`,`Tom is my classmate and best friend.`,`湯姆是我的同學，也是最好的朋友。`],
+      [36,`friend`,2,0,`名詞`,`/frend/`,`朋友`,`I made a new friend at school.`,`我在學校交了一位新朋友。`],
+      [37,`Mr.`,2,0,`名詞`,`無音標`,`先生`,`Mr. Lin is our English teacher.`,`林先生是我們的英文老師。`],
+      [38,`man`,2,0,`名詞`,`/mæn/`,`男人，成年男性`,`The tall man is my uncle.`,`那位高個子先生是我的叔叔。`],
+      [39,`woman`,2,0,`名詞`,`/ˈwʊmən/`,`女人，女性`,`The woman in the red dress is my mom.`,`穿紅色洋裝的那位女士是我媽媽。`],
+      [40,`child`,2,0,`名詞`,`/tʃaɪld/`,`小孩，兒童`,`The child is flying a kite in the park.`,`那個小孩正在公園裡放風箏。`],
+      [41,`baby`,2,0,`名詞`,`/ˈbeɪbi/`,`嬰兒，寶寶`,`The baby is sleeping on the bed.`,`小寶寶正在床上睡覺。`],
+      [42,`adult`,2,1,`名詞，形容詞`,`/ˈædʌlt/`,`成人，成年的`,`My parents are adults, and I am a child.`,`我爸媽是大人，我是小孩。`],
+      [43,`people`,2,0,`名詞`,`/ˈpiːpəl/`,`人，人們`,`Many people walk in the park on Sunday.`,`星期天有很多人在公園散步。`],
+      [44,`person`,2,0,`名詞`,`/ˈpɜːrsən/`,`人，個人`,`She is a very kind person.`,`她是一個非常善良的人。`],
+      [45,`neighbor`,2,0,`名詞`,`/ˈneɪbər/`,`鄰居`,`My neighbor has a cute white dog.`,`我的鄰居養了一隻可愛的白狗。`],
+
+      [46,`book`,3,0,`名詞，動詞`,`/bʊk/`,`書`,`I am reading a comic book.`,`我正在看一本漫畫書。`],
+      [47,`book bag`,3,0,`名詞`,`無音標`,`書包`,`Put your books in your book bag.`,`把你的書放進書包裡。`],
+      [48,`chair`,3,0,`名詞`,`/tʃɛr/`,`椅子`,`Please sit on your chair in class.`,`上課時請坐在你的椅子上。`],
+      [49,`computer`,3,0,`名詞`,`/kəmˈpjuːtər/`,`電腦`,`I use a computer to learn English at home.`,`我在家用電腦學英文。`],
+      [50,`desk`,3,0,`名詞`,`/dɛsk/`,`書桌`,`I put my pencil box on the desk.`,`我把鉛筆盒放在書桌上。`],
+      [51,`eraser`,3,0,`名詞`,`無音標`,`橡皮擦`,`May I borrow your eraser?`,`我可以借你的橡皮擦嗎？`],
+      [52,`marker`,3,0,`名詞`,`無音標`,`麥克筆`,`Use a black marker to write your name.`,`用黑色麥克筆寫下你的名字。`],
+      [53,`notebook`,3,0,`名詞`,`無音標`,`筆記本`,`I write new words in my notebook.`,`我在筆記本裡寫下新單字。`],
+      [54,`pen`,3,0,`名詞`,`/pɛn/`,`原子筆，筆`,`I write my name with a blue pen.`,`我用藍色原子筆寫下我的名字。`],
+      [55,`pencil`,3,0,`名詞`,`無音標`,`鉛筆`,`I have a yellow pencil in my hand.`,`我手裡拿著一支黃色鉛筆。`],
+      [56,`pencil box`,3,0,`名詞`,`無音標`,`鉛筆盒`,`My eraser is in the pencil box.`,`我的橡皮擦在鉛筆盒裡。`],
+      [57,`ruler`,3,0,`名詞`,`無音標`,`尺`,`I need a ruler to draw a line.`,`我需要一把尺來畫線。`],
+      [58,`paper`,3,0,`名詞`,`/ˈpeɪpər/`,`紙`,`Please write your name on the paper.`,`請在紙上寫下你的名字。`],
+      [59,`letter`,3,0,`名詞`,`/ˈlɛtər/`,`信，字母`,`The word cat has three letters.`,`單字 cat 有三個字母。`],
+      [60,`card`,3,0,`名詞`,`/kɑːrd/`,`卡片`,`She made a birthday card for her friend.`,`她做了一張生日卡片給朋友。`],
+      [61,`note`,3,0,`名詞，動詞`,`/noʊt/`,`筆記，便條`,`Mom left a note on the table for me.`,`媽媽在桌上留了一張便條給我。`],
+      [62,`map`,3,0,`名詞`,`/mæp/`,`地圖`,`We looked at the zoo map together.`,`我們一起看動物園的地圖。`],
+      [63,`page`,3,0,`名詞`,`/peɪdʒ/`,`頁，頁面`,`Please open your book to page ten.`,`請把書打開到第十頁。`],
+
+      [64,`arm`,4,0,`名詞`,`/ɑːrm/`,`手臂`,`Raise your arm if you know the answer.`,`如果你知道答案，請舉起手臂。`],
+      [65,`ear`,4,0,`名詞`,`/ɪr/`,`耳朵`,`A rabbit has two long ears.`,`兔子有兩隻長長的耳朵。`],
+      [66,`eye`,4,0,`名詞`,`/aɪ/`,`眼睛`,`My cat has big blue eyes.`,`我的貓有一雙大大的藍眼睛。`],
+      [67,`feet`,4,0,`名詞`,`無音標`,`雙腳`,`Wash your feet before going to bed.`,`睡覺前要洗腳。`],
+      [68,`foot`,4,0,`名詞`,`/fʊt/`,`腳`,`My left foot hurts after running.`,`跑步之後我的左腳有點痛。`],
+      [69,`hair`,4,0,`名詞`,`/hɛr/`,`頭髮`,`She has long black hair.`,`她留著長長的黑頭髮。`],
+      [70,`hand`,4,0,`名詞，動詞`,`/hænd/`,`手，幫忙`,`Wash your hands before eating lunch.`,`吃午餐前要記得洗手。`],
+      [71,`head`,4,0,`名詞，動詞`,`/hɛd/`,`頭`,`Put the baseball cap on your head.`,`把棒球帽戴在頭上。`],
+      [72,`leg`,4,0,`名詞`,`/lɛɡ/`,`腿`,`A dog has four legs.`,`狗有四條腿。`],
+      [73,`mouth`,4,0,`名詞`,`/maʊθ/`,`嘴，嘴巴`,`Close your mouth when you chew food.`,`吃東西的時候要閉上嘴巴。`],
+      [74,`nose`,4,0,`名詞`,`/noʊz/`,`鼻，鼻子`,`The elephant has a very long nose.`,`大象有一個很長的鼻子。`],
+      [75,`face`,4,0,`名詞，動詞`,`/feɪs/`,`臉，面孔`,`I wash my face every morning.`,`我每天早上都洗臉。`],
+      [76,`body`,4,0,`名詞`,`/ˈbɑːdi/`,`身體`,`Playing sports is good for your body.`,`做運動對你的身體很有幫助。`],
+      [77,`finger`,4,0,`名詞`,`/ˈfɪŋɡər/`,`手指`,`We have ten fingers on our hands.`,`我們雙手共有十根手指。`],
+      [78,`neck`,4,0,`名詞`,`/nɛk/`,`脖子，頸部`,`The giraffe or bird moves its neck.`,`小鳥會轉動牠的脖子。`],
+      [79,`shoulder`,4,0,`名詞`,`/ˈʃoʊldər/`,`肩膀`,`Dad carried my book bag on his shoulder.`,`爸爸把我的書包揹在肩膀上。`],
+      [80,`knee`,4,0,`名詞`,`/niː/`,`膝蓋`,`I hurt my knee when I fell in the park.`,`我在公園跌倒時擦傷了膝蓋。`],
+      [81,`back`,4,0,`名詞，副詞`,`/bæk/`,`背部，後面，返回`,`Sit at the back of the classroom.`,`請坐在教室的後面。`],
+      [82,`heart`,4,0,`名詞`,`/hɑːrt/`,`心臟，內心`,`My heart beats fast after I run.`,`我跑完步之後心跳變得很快。`],
+      [83,`tooth`,4,0,`名詞`,`/tuːθ/`,`牙齒`,`Brush your teeth every morning and night.`,`每天早晚都要刷牙。`],
+      [84,`skin`,4,0,`名詞`,`/skɪn/`,`皮膚`,`Wash your skin with clean water.`,`用乾淨的水清洗你的皮膚。`],
+
+      [85,`apple`,5,0,`名詞`,`無音標`,`蘋果`,`I eat a red apple every day.`,`我每天吃一顆紅蘋果。`],
+      [86,`banana`,5,0,`名詞`,`無音標`,`香蕉`,`Monkeys like to eat yellow bananas.`,`猴子喜歡吃黃色的香蕉。`],
+      [87,`bread`,5,0,`名詞`,`/bred/`,`麵包`,`I had some bread and milk for breakfast.`,`我早餐吃了麵包和牛奶。`],
+      [88,`cake`,5,0,`名詞`,`/keɪk/`,`蛋糕`,`Mom baked a chocolate cake for my birthday.`,`媽媽烤了一個巧克力蛋糕給我過生日。`],
+      [89,`egg`,5,0,`名詞`,`/ɛɡ/`,`蛋，雞蛋`,`I eat an egg every morning.`,`我每天早上吃一顆蛋。`],
+      [90,`hamburger`,5,0,`名詞`,`無音標`,`漢堡`,`He had a hamburger for lunch.`,`他午餐吃了一個漢堡。`],
+      [91,`hot dog`,5,0,`名詞`,`無音標`,`熱狗`,`I want a hot dog and some juice.`,`我想要一份熱狗和一些果汁。`],
+      [92,`ice cream`,5,0,`名詞`,`無音標`,`冰淇淋`,`We eat ice cream on hot summer days.`,`我們在炎熱的夏天吃冰淇淋。`],
+      [93,`juice`,5,0,`名詞`,`無音標`,`果汁`,`Would you like some orange juice?`,`你想喝點柳橙汁嗎？`],
+      [94,`milk`,5,0,`名詞`,`/mɪlk/`,`牛奶`,`I drink a glass of milk every day.`,`我每天喝一杯牛奶。`],
+      [95,`pizza`,5,0,`名詞`,`無音標`,`披薩`,`Let us eat a big pizza together.`,`我們一起吃一個大披薩吧。`],
+      [96,`sandwich`,5,0,`名詞`,`無音標`,`三明治`,`Mom made a sandwich for my lunch.`,`媽媽幫我做了一個三明治當午餐。`],
+      [97,`soup`,5,0,`名詞`,`無音標`,`湯`,`The warm soup tastes very good.`,`這碗溫熱的湯喝起來很棒。`],
+      [98,`tea`,5,0,`名詞`,`/tiː/`,`茶`,`Grandpa drinks green tea in the afternoon.`,`爺爺下午會喝綠茶。`],
+      [99,`water`,5,0,`名詞，動詞`,`/ˈwɔːtər/`,`水，澆水`,`Drink some water after P.E. class.`,`體育課之後要喝一些水。`],
+      [100,`food`,5,0,`名詞`,`/fuːd/`,`食物`,`We buy fresh food at the supermarket.`,`我們在超級市場買新鮮的食物。`],
+      [101,`fruit`,5,0,`名詞`,`/fruːt/`,`水果`,`Apples and bananas are my favorite fruit.`,`蘋果和香蕉是我最喜歡的水果。`],
+      [102,`vegetable`,5,0,`名詞`,`/ˈvɛdʒtəbəl/`,`蔬菜`,`Eat more vegetables to stay strong.`,`多吃蔬菜才會長得強壯。`],
+      [103,`meat`,5,0,`名詞`,`/miːt/`,`肉`,`Lions and tigers like to eat meat.`,`獅子和老虎喜歡吃肉。`],
+      [104,`rice`,5,0,`名詞`,`/raɪs/`,`米，米飯`,`We eat rice for dinner almost every day.`,`我們幾乎每天晚餐都吃米飯。`],
+      [105,`cheese`,5,0,`名詞`,`/tʃiːz/`,`起司，乳酪`,`The little mouse loves to eat cheese.`,`小老鼠很喜歡吃起司。`],
+      [106,`sugar`,5,0,`名詞`,`/ˈʃʊɡər/`,`糖`,`Do not eat too much sugar.`,`不要吃太多糖。`],
+      [107,`salt`,5,0,`名詞，動詞`,`/sɔːlt/`,`鹽`,`The soup needs a little salt.`,`這碗湯需要加一點鹽。`],
+      [108,`coffee`,5,1,`名詞`,`/ˈkɔːfi/`,`咖啡`,`My dad drinks a cup of coffee in the morning.`,`我爸爸早上會喝一杯咖啡。`],
+      [109,`chocolate`,5,0,`名詞，形容詞`,`/ˈtʃɔːklət/`,`巧克力`,`She gave me a small chocolate cake.`,`她給了我一個小巧克力蛋糕。`],
+
+      [110,`one`,6,0,`數詞，代名詞`,`/wʌn/`,`一，一個`,`I have one brother and one sister.`,`我有一個哥哥和一個妹妹。`],
+      [111,`two`,6,0,`數詞`,`無音標`,`二`,`There are two birds in the tree.`,`樹上有兩隻小鳥。`],
+      [112,`three`,6,0,`數詞`,`無音標`,`三`,`There are three apples on the table.`,`桌上有三顆蘋果。`],
+      [113,`four`,6,0,`數詞`,`無音標`,`四`,`A cat has four legs.`,`貓有四條腿。`],
+      [114,`five`,6,0,`數詞`,`無音標`,`五`,`I have five pencils in my pencil box.`,`我的鉛筆盒裡有五支鉛筆。`],
+      [115,`six`,6,0,`數詞`,`無音標`,`六`,`There are six chairs in the room.`,`房間裡有六張椅子。`],
+      [116,`seven`,6,0,`數詞`,`無音標`,`七`,`There are seven days in a week.`,`一個星期有七天。`],
+      [117,`eight`,6,0,`數詞`,`無音標`,`八`,`School starts at eight in the morning.`,`學校早上八點開始上課。`],
+      [118,`nine`,6,0,`數詞`,`無音標`,`九`,`I go to bed at nine every night.`,`我每天晚上九點去睡覺。`],
+      [119,`ten`,6,0,`數詞`,`無音標`,`十`,`Can you count from one to ten?`,`你能從一數到十嗎？`],
+      [120,`eleven`,6,0,`數詞`,`無音標`,`十一`,`My brother is eleven years old.`,`我哥哥十一歲了。`],
+      [121,`twelve`,6,0,`數詞`,`無音標`,`十二`,`There are twelve months in a year.`,`一年有十二個月。`],
+      [122,`zero`,6,0,`數詞`,`無音標`,`零`,`It is cold when the weather is zero.`,`氣溫降到零度時會非常冷。`],
+      [123,`first`,6,0,`形容詞，副詞`,`/fɜːrst/`,`第一，首先`,`January is the first month of the year.`,`一月是一年中的第一個月。`],
+      [124,`second`,6,0,`形容詞，名詞`,`/ˈsekənd/`,`第二的，秒`,`February is the second month of the year.`,`二月是一年中的第二個月。`],
+      [125,`half`,6,0,`名詞，形容詞`,`/hæf/`,`一半，一半的`,`I ate half of the sandwich for lunch.`,`我午餐吃了一半的三明治。`],
+      [126,`double`,6,1,`形容詞，動詞`,`/ˈdʌbl/`,`雙倍的，加倍`,`Two is the double of one.`,`二是壹的兩倍。`],
+      [127,`number`,6,0,`名詞`,`/ˈnʌmbər/`,`數字，號碼`,`Please write the number five on your paper.`,`請在紙上寫下數字五。`],
+      [128,`count`,6,0,`動詞，名詞`,`/kaʊnt/`,`數，計算`,`Let us count the apples on the desk.`,`我們一起數數書桌上的蘋果。`],
+      [129,`pair`,6,0,`名詞`,`/pɛr/`,`一對，一副，一雙`,`I need a new pair of shoes for P.E. class.`,`我體育課需要一雙新鞋子。`],
+      [130,`single`,6,1,`形容詞`,`/ˈsɪŋɡəl/`,`單一的，單張的`,`Give me a single sheet of paper, please.`,`請給我一張紙。`],
+
+      [131,`bathroom`,7,0,`名詞`,`無音標`,`浴室`,`Where is the bathroom?`,`請問浴室在哪裡？`],
+      [132,`bedroom`,7,0,`名詞`,`/ˈbɛdruːm/`,`臥房，臥室`,`My bedroom is clean and bright.`,`我的臥室既乾淨又明亮。`],
+      [133,`bookstore`,7,0,`名詞`,`無音標`,`書店`,`I bought this comic book at the bookstore.`,`我在書店買了這本漫畫書。`],
+      [134,`classroom`,7,0,`名詞`,`無音標`,`教室`,`Our classroom is big and clean.`,`我們的教室又大又乾淨。`],
+      [135,`home`,7,0,`名詞，副詞`,`/hoʊm/`,`家，在家，回家`,`I walk home after school every day.`,`我每天放學後走路回家。`],
+      [136,`kitchen`,7,0,`名詞`,`/ˈkɪtʃɪn/`,`廚房`,`Mom is cooking dinner in the kitchen.`,`媽媽正在廚房裡煮晚餐。`],
+      [137,`library`,7,0,`名詞`,`/ˈlaɪbrɛri/`,`圖書館`,`I borrow story books from the library.`,`我從圖書館借故事書。`],
+      [138,`living room`,7,0,`名詞`,`無音標`,`客廳`,`We watch TV in the living room.`,`我們在客廳看電視。`],
+      [139,`park`,7,0,`名詞，動詞`,`/pɑːrk/`,`公園，停車`,`Let us fly a kite in the park.`,`我們去公園放風箏吧。`],
+      [140,`school`,7,0,`名詞，動詞`,`/skuːl/`,`學校`,`The students go to school from Monday to Friday.`,`學生星期一到星期五去上學。`],
+      [141,`store`,7,0,`名詞，動詞`,`/stɔːr/`,`商店`,`I went to the store to buy milk.`,`我去商店買牛奶。`],
+      [142,`supermarket`,7,0,`名詞`,`無音標`,`超級市場`,`Mom goes to the supermarket every week.`,`媽媽每個星期都會去超級市場。`],
+      [143,`city`,7,0,`名詞`,`/ˈsɪti/`,`城市`,`Taipei is a big and busy city.`,`台北是一個又大又熱鬧的城市。`],
+      [144,`town`,7,0,`名詞`,`/taʊn/`,`城鎮，小鎮`,`My grandma lives in a quiet town.`,`我奶奶住在一個安靜的小鎮。`],
+      [145,`country`,7,0,`名詞`,`/ˈkʌntri/`,`國家，鄉村`,`We visit our uncle in the country.`,`我們去鄉下拜訪叔叔。`],
+      [146,`street`,7,0,`名詞`,`/striːt/`,`街道，馬路`,`Our school is on a quiet street.`,`我們的學校在一條安靜的街上。`],
+      [147,`road`,7,0,`名詞`,`/roʊd/`,`道路，馬路`,`Look left and right before crossing the road.`,`過馬路前要先看左邊和右邊。`],
+      [148,`room`,7,0,`名詞`,`/ruːm/`,`房間`,`Please clean your room today.`,`今天請把你的房間打掃乾淨。`],
+      [149,`house`,7,0,`名詞`,`/haʊs/`,`房子，房屋`,`There is a big tree near my house.`,`我家房子旁邊有一棵大樹。`],
+      [150,`hospital`,7,0,`名詞`,`/ˈhɑːspɪtl/`,`醫院`,`Doctors and nurses work at the hospital.`,`醫生和護理師在醫院工作。`],
+      [151,`hotel`,7,0,`名詞`,`/hoʊˈtel/`,`飯店，旅館`,`Our family stayed at a nice hotel on our trip.`,`我們全家人旅行時住在一間很棒的飯店。`],
+      [152,`restaurant`,7,0,`名詞`,`/ˈrɛstərɑːnt/`,`餐廳`,`We had dinner at a nice restaurant on Sunday.`,`我們星期天去了一家不錯的餐廳吃晚餐。`],
+      [153,`bank`,7,0,`名詞`,`/bæŋk/`,`銀行，河岸`,`The bank is next to the bookstore.`,`銀行就在書店的旁邊。`],
+      [154,`station`,7,0,`名詞`,`/ˈsteɪʃən/`,`車站`,`We take the train at the station.`,`我們在車站搭火車。`],
+
+      [155,`breakfast`,8,0,`名詞`,`/ˈbrekfəst/`,`早餐`,`I eat an egg and bread for breakfast.`,`我早餐吃一顆蛋和麵包。`],
+      [156,`dinner`,8,0,`名詞`,`/ˈdɪnər/`,`晚餐`,`What do we have for dinner tonight?`,`我們今天晚餐吃什麼呢？`],
+      [157,`lunch`,8,0,`名詞`,`/lʌntʃ/`,`午餐`,`I eat lunch with my classmates at school.`,`我在學校和同學一起吃午餐。`],
+      [158,`meal`,8,0,`名詞`,`/miːl/`,`餐，一頓飯`,`We eat three meals every day.`,`我們每天吃三餐。`],
+      [159,`dish`,8,0,`名詞`,`/dɪʃ/`,`盤子，一道菜`,`I help my mom wash the dishes after dinner.`,`晚餐後我會幫媽媽洗碗盤。`],
+
+      [160,`animal`,9,0,`名詞`,`/ˈænɪməl/`,`動物`,`Dogs and cats are cute animals.`,`狗和貓都是可愛的動物。`],
+      [161,`bear`,9,0,`名詞，動詞`,`/bɛr/`,`熊`,`We saw a big brown bear at the zoo.`,`我們在動物園看到一隻大棕熊。`],
+      [162,`bird`,9,0,`名詞`,`/bɜːrd/`,`鳥`,`A yellow bird is singing in the tree.`,`一隻黃色的小鳥在樹上唱歌。`],
+      [163,`cat`,9,0,`名詞`,`/kæt/`,`貓`,`The cat is sleeping on the chair.`,`那隻貓正在椅子上睡覺。`],
+      [164,`chicken`,9,0,`名詞`,`/ˈtʃɪkɪn/`,`雞，雞肉`,`The chicken is running in the yard.`,`那隻雞正在院子裡跑。`],
+      [165,`dog`,9,0,`名詞`,`/dɔːɡ/`,`狗`,`My dog likes to play with a ball.`,`我的狗喜歡玩球。`],
+      [166,`elephant`,9,0,`名詞`,`無音標`,`象，大象`,`The elephant has a long nose and big ears.`,`大象有長長的鼻子和大大的耳朵。`],
+      [167,`fish`,9,0,`名詞，動詞`,`/fɪʃ/`,`魚，釣魚`,`There are five small fish in the water.`,`水裡有五條小魚。`],
+      [168,`lion`,9,0,`名詞`,`無音標`,`獅子`,`The lion is strong and runs very fast.`,`獅子很強壯，跑得非常快。`],
+      [169,`monkey`,9,0,`名詞`,`無音標`,`猴子`,`The monkey likes to climb trees and eat bananas.`,`猴子喜歡爬樹和吃香蕉。`],
+      [170,`pig`,9,0,`名詞`,`/pɪɡ/`,`豬`,`The pink pig is sleeping on the farm.`,`粉紅色的豬正在農場上睡覺。`],
+      [171,`rabbit`,9,0,`名詞`,`無音標`,`兔，兔子`,`The white rabbit can jump very high.`,`這隻白兔可以跳得很高。`],
+      [172,`snake`,9,0,`名詞`,`無音標`,`蛇`,`Look at the long green snake at the zoo.`,`看看動物園裡那條長長的綠蛇。`],
+      [173,`tiger`,9,0,`名詞`,`無音標`,`老虎`,`The tiger has orange and black fur.`,`老虎有橘色和黑色的毛皮。`],
+      [174,`zoo`,9,0,`名詞`,`無音標`,`動物園`,`We saw elephants and lions at the zoo.`,`我們在動物園看到了大象和獅子。`],
+      [175,`cow`,9,0,`名詞`,`/kaʊ/`,`母牛，乳牛`,`The cow gives us fresh milk every day.`,`乳牛每天提供給我們新鮮的牛奶。`],
+      [176,`horse`,9,0,`名詞`,`/hɔːrs/`,`馬`,`The brown horse runs very fast.`,`這匹棕色的馬跑得非常快。`],
+      [177,`sheep`,9,0,`名詞`,`/ʃiːp/`,`綿羊`,`There are three white sheep on the grass.`,`草地上有三隻白綿羊。`],
+      [178,`mouse`,9,0,`名詞`,`/maʊs/`,`老鼠，滑鼠`,`The cat ran after a little mouse.`,`貓咪追著一隻小老鼠跑。`],
+      [179,`wing`,9,0,`名詞`,`/wɪŋ/`,`翅膀，機翼`,`A bird uses its wings to fly in the sky.`,`小鳥用翅膀在天空中飛翔。`],
+      [180,`tail`,9,0,`名詞`,`/teɪl/`,`尾巴`,`The happy dog wags its tail.`,`開心的狗會搖搖牠的尾巴。`],
+
+      [181,`black`,10,0,`形容詞，名詞`,`/blæk/`,`黑色的，黑色`,`My cat is black and white.`,`我的貓是黑白相間的。`],
+      [182,`blue`,10,0,`形容詞，名詞`,`/bluː/`,`藍色的，藍色`,`The sky is blue on a sunny day.`,`晴天的時候天空是藍色的。`],
+      [183,`brown`,10,0,`形容詞，名詞`,`/braʊn/`,`棕色的，棕色`,`The brown desk is in my bedroom.`,`這張棕色書桌在我的臥室裡。`],
+      [184,`color`,10,0,`名詞`,`/ˈkʌlər/`,`顏色`,`What is your favorite color?`,`你最喜歡什麼顏色？`],
+      [185,`green`,10,0,`形容詞，名詞`,`/ɡriːn/`,`綠色的，綠色`,`The tree leaves are green in spring.`,`春天的時候樹葉是綠色的。`],
+      [186,`orange`,10,0,`名詞，形容詞`,`/ˈɔːrɪndʒ/`,`橘色的，柳橙`,`She is wearing an orange jacket.`,`她穿著一件橘色的夾克。`],
+      [187,`pink`,10,0,`形容詞，名詞`,`/pɪŋk/`,`粉紅色的，粉紅色`,`The flowers in the park are pink.`,`公園裡的花是粉紅色的。`],
+      [188,`purple`,10,0,`形容詞，名詞`,`無音標`,`紫色的，紫色`,`She has a purple book bag.`,`她有一個紫色的書包。`],
+      [189,`red`,10,0,`形容詞，名詞`,`/red/`,`紅色的，紅色`,`I have a red pencil and a blue pen.`,`我有一支紅鉛筆和一支藍筆。`],
+      [190,`white`,10,0,`形容詞，名詞`,`/waɪt/`,`白色的，白色`,`The classroom wall is white.`,`教室的牆壁是白色的。`],
+      [191,`yellow`,10,0,`形容詞，名詞`,`/ˈjɛloʊ/`,`黃色的，黃色`,`The sun looks bright and yellow.`,`太陽看起來又亮又黃。`],
+      [192,`gray`,10,0,`形容詞，名詞`,`/ɡreɪ/`,`灰色的，灰色`,`The sky is gray on a cloudy day.`,`陰天的時候天空是灰色的。`],
+      [193,`gold`,10,0,`名詞，形容詞`,`/ɡoʊld/`,`黃金，金色`,`He won a gold star in English class.`,`他在英文課得到一顆金色的星星。`],
+      [194,`silver`,10,0,`名詞，形容詞`,`/ˈsɪlvər/`,`銀，銀色的`,`My dad has a silver car.`,`我爸爸有一輛銀色的汽車。`],
+      [195,`bright`,10,0,`形容詞`,`/braɪt/`,`明亮的，鮮豔的`,`Our classroom is very bright today.`,`我們今天的教室非常明亮。`],
+      [196,`dark`,10,0,`形容詞`,`/dɑːrk/`,`黑暗的，深色的`,`She likes her dark blue skirt.`,`她喜歡她的深藍色裙子。`],
+
+      [197,`am`,11,0,`動詞`,`無音標`,`是`,`I am an elementary school student.`,`我是一位國小學生。`],
+      [198,`are`,11,0,`動詞`,`無音標`,`是`,`You are my best friend.`,`你是我最好的朋友。`],
+      [199,`close`,11,0,`動詞，形容詞`,`/kloʊz/`,`關閉，接近的`,`Please close the door and the window.`,`請把門和窗戶關起來。`],
+      [200,`come`,11,0,`動詞`,`/kʌm/`,`來，到達`,`Please come here and sit down.`,`請過來這裡坐下。`],
+      [201,`cook`,11,0,`動詞，名詞`,`/kʊk/`,`煮，做飯，廚師`,`My mom cooks rice and fish for dinner.`,`我媽媽晚餐煮飯和魚。`],
+      [202,`cut`,11,0,`動詞，名詞`,`/kʌt/`,`切，剪`,`Dad cut the birthday cake for us.`,`爸爸幫我們切了生日蛋糕。`],
+      [203,`dance`,11,0,`動詞，名詞`,`/dæns/`,`跳舞，舞蹈`,`She likes to dance to music.`,`她喜歡跟著音樂跳舞。`],
+      [204,`draw`,11,0,`動詞`,`/drɔː/`,`畫`,`I like to draw animals in art class.`,`我喜歡在美術課畫動物。`],
+      [205,`drink`,11,0,`動詞，名詞`,`/drɪŋk/`,`喝，飲料`,`I drink water after playing basketball.`,`打完籃球後我會喝水。`],
+      [206,`eat`,11,0,`動詞`,`/it/`,`吃`,`I eat breakfast at seven every morning.`,`我每天早上七點吃早餐。`],
+      [207,`fly`,11,0,`動詞，名詞`,`/flaɪ/`,`飛，放飛`,`Birds fly high in the blue sky.`,`鳥兒在藍天高高地飛翔。`],
+      [208,`get up`,11,0,`動詞`,`無音標`,`起床`,`I get up at six thirty every morning.`,`我每天早上六點半起床。`],
+      [209,`go`,11,0,`動詞`,`/ɡoʊ/`,`去，走`,`I go to school by bus every morning.`,`我每天早上搭公車去上學。`],
+      [210,`has`,11,0,`動詞`,`無音標`,`有`,`She has a cute cat at home.`,`她家裡有一隻可愛的貓。`],
+      [211,`have`,11,0,`動詞`,`/hæv/`,`有，吃`,`I have two pencils and one eraser.`,`我有兩支鉛筆和一個橡皮擦。`],
+      [212,`help`,11,0,`動詞，名詞`,`/hɛlp/`,`幫忙，幫助`,`Can you help me carry this box?`,`你可以幫我搬這個箱子嗎？`],
+      [213,`is`,11,0,`動詞`,`無音標`,`是`,`He is a good math teacher.`,`他是一位很好的數學老師。`],
+      [214,`like`,11,0,`動詞，介係詞`,`/laɪk/`,`喜歡，像`,`I like reading comic books after school.`,`我喜歡在放學後看漫畫書。`],
+      [215,`listen`,11,0,`動詞`,`/ˈlɪs.ən/`,`聽，傾聽`,`Listen to the teacher in class.`,`上課時要專心聽老師說話。`],
+      [216,`look`,11,0,`動詞，名詞`,`/lʊk/`,`看，看起來`,`Look at the cute rabbit in the grass.`,`看草叢裡那隻可愛的兔子。`],
+      [217,`meet`,11,0,`動詞`,`/miːt/`,`遇見，見面`,`Nice to meet you, my new friend.`,`很高興認識你，我的新朋友。`],
+      [218,`open`,11,0,`動詞，形容詞`,`/ˈoʊpən/`,`打開，開著的`,`Please open your notebook to page one.`,`請把筆記本打開到第一頁。`],
+      [219,`play`,11,0,`動詞，名詞`,`/pleɪ/`,`玩，比賽`,`The students play dodgeball after school.`,`學生們放學後玩躲避球。`],
+      [220,`read`,11,0,`動詞`,`/riːd/`,`閱讀，讀`,`I read a short story before bed.`,`我睡覺前會讀一篇短故事。`],
+      [221,`run`,11,0,`動詞，名詞`,`/rʌn/`,`跑`,`We run around the park in the morning.`,`我們早上在公園裡跑步。`],
+      [222,`see`,11,0,`動詞`,`/siː/`,`看到，看見`,`I can see a bird on the tree.`,`我可以看到樹上有一隻鳥。`],
+      [223,`sing`,11,0,`動詞`,`/sɪŋ/`,`唱，唱歌`,`We sing happy songs in music class.`,`我們在音樂課唱快樂的歌。`],
+      [224,`sleep`,11,0,`動詞，名詞`,`/sliːp/`,`睡，睡覺`,`Children need to sleep early at night.`,`小朋友晚上需要早點睡覺。`],
+      [225,`study`,11,0,`動詞，名詞`,`/ˈstʌd.i/`,`研讀，讀書`,`I study English and math every day.`,`我每天讀英文和數學。`],
+      [226,`swim`,11,0,`動詞，名詞`,`/swɪm/`,`游泳`,`I like to swim in summer.`,`我喜歡在夏天游泳。`],
+      [227,`take`,11,0,`動詞`,`/teɪk/`,`拿，搭`,`I take the school bus home.`,`我搭校車回家。`],
+      [228,`talk`,11,0,`動詞，名詞`,`/tɔːk/`,`說，談話`,`We talk about our favorite games at lunch.`,`我們午餐時聊最喜歡的遊戲。`],
+      [229,`walk`,11,0,`動詞，名詞`,`/wɔːk/`,`走，散步`,`I walk to school with my sister.`,`我和妹妹一起走路去上學。`],
+      [230,`want`,11,0,`動詞`,`/wɑːnt/`,`想要`,`I want a glass of cold water.`,`我想要一杯冷水。`],
+      [231,`wash`,11,0,`動詞`,`/wɑːʃ/`,`洗，清洗`,`Wash your hands before eating fruit.`,`吃水果前要先洗手。`],
+      [232,`watch`,11,0,`動詞，名詞`,`/wɑːtʃ/`,`看，手錶`,`I watch TV with my family on Saturday.`,`我星期六和家人一起看電視。`],
+      [233,`write`,11,0,`動詞`,`/raɪt/`,`寫，書寫`,`Write your name on your book bag.`,`把你的名字寫在書包上。`],
+      [234,`ask`,11,0,`動詞`,`/æsk/`,`問，詢問`,`Raise your hand to ask a question.`,`想問問題時請舉手。`],
+      [235,`answer`,11,0,`名詞，動詞`,`/ˈænsər/`,`答案，回答`,`Write your answer on the paper.`,`把你的答案寫在紙上。`],
+      [236,`begin`,11,0,`動詞`,`/bɪˈɡɪn/`,`開始`,`Our English class will begin at nine.`,`我們的英文課九點開始。`],
+      [237,`bring`,11,0,`動詞`,`/brɪŋ/`,`帶來，拿來`,`Remember to bring your ruler tomorrow.`,`記得明天要帶尺來學校。`],
+      [238,`buy`,11,0,`動詞`,`/baɪ/`,`購買`,`I want to buy a new pencil box.`,`我想買一個新的鉛筆盒。`],
+      [239,`call`,11,0,`動詞，名詞`,`/kɔːl/`,`打電話，叫`,`Call me when you get home.`,`你回到家的時候打電話給我。`],
+      [240,`carry`,11,0,`動詞`,`/ˈkæri/`,`攜帶，搬運`,`I carry my book bag to school.`,`我揹著書包去上學。`],
+      [241,`cry`,11,0,`動詞，名詞`,`/kraɪ/`,`哭，喊叫`,`The baby started to cry because he was hungry.`,`小寶寶因為餓了開始哭。`],
+      [242,`drive`,11,0,`動詞，名詞`,`/draɪv/`,`開車，駕駛`,`My dad drives us to the zoo on Sunday.`,`我爸爸星期天開車載我們去動物園。`],
+      [243,`feel`,11,0,`動詞`,`/fiːl/`,`感覺，覺得`,`I feel happy when I play with friends.`,`和朋友一起玩的時候我覺得很開心。`],
+      [244,`find`,11,0,`動詞`,`/faɪnd/`,`找到，發現`,`I cannot find my blue eraser.`,`我找不到我的藍色橡皮擦。`],
+      [245,`finish`,11,0,`動詞`,`/ˈfɪnɪʃ/`,`完成，結束`,`I finish my homework before dinner.`,`我在晚餐前完成我的功課。`],
+      [246,`forget`,11,0,`動詞`,`/fərˈɡɛt/`,`忘記`,`Do not forget to bring your homework.`,`不要忘記帶你的功課。`],
+      [247,`give`,11,0,`動詞`,`/ɡɪv/`,`給，給予`,`Please give me a red marker.`,`請給我一支紅色的麥克筆。`],
+      [248,`grow`,11,0,`動詞`,`/ɡroʊ/`,`生長，成長`,`Green trees grow tall in the park.`,`公園裡的綠樹長得很高大。`],
+      [249,`hear`,11,0,`動詞`,`/hɪr/`,`聽見，聽到`,`I can hear the birds singing outside.`,`我聽見外面有小鳥在唱歌。`],
+      [250,`hold`,11,0,`動詞`,`/hoʊld/`,`拿著，握住`,`Hold your pencil well when you write.`,`寫字的時候要握好鉛筆。`],
+      [251,`hope`,11,0,`名詞，動詞`,`/hoʊp/`,`希望，期望`,`I hope it is sunny this weekend.`,`我希望這個週末是晴天。`],
+      [252,`keep`,11,0,`動詞`,`/kiːp/`,`保持，保留`,`Keep your desk clean every day.`,`每天都要保持書桌乾淨。`],
+      [253,`know`,11,0,`動詞`,`/noʊ/`,`知道，認識`,`I know the answer to this math question.`,`我知道這題數學問題的答案。`],
+      [254,`laugh`,11,0,`動詞`,`/læf/`,`笑`,`The funny story made everyone laugh.`,`這個有趣的故事讓大家都笑了。`],
+      [255,`learn`,11,0,`動詞`,`/lɜːrn/`,`學習，學會`,`We learn new English words every week.`,`我們每個星期都學習新的英文單字。`],
+      [256,`leave`,11,0,`動詞`,`/liːv/`,`離開，留下`,`I leave home at seven thirty in the morning.`,`我早上七點半出門去上學。`],
+      [257,`live`,11,0,`動詞，形容詞`,`/lɪv/`,`居住，生活`,`I live near my school.`,`我住在學校附近。`],
+      [258,`love`,11,0,`名詞，動詞`,`/lʌv/`,`愛，喜愛`,`I love my family and my cute dog.`,`我愛我的家人和可愛的狗。`],
+      [259,`make`,11,0,`動詞`,`/meɪk/`,`做，製造`,`Let us make a paper plane together.`,`我們一起來摺一架紙飛機吧。`],
+      [260,`move`,11,0,`動詞`,`/muːv/`,`移動，搬家`,`Please move your chair closer to the desk.`,`請把椅子移近書桌一點。`],
+      [261,`need`,11,0,`動詞，名詞`,`/niːd/`,`需要`,`I need a ruler and an eraser for class.`,`我上課需要一把尺和一個橡皮擦。`],
+      [262,`pay`,11,0,`動詞，名詞`,`/peɪ/`,`支付，付款`,`I pay ten dollars for this notebook.`,`我花十元買這本筆記本。`],
+      [263,`put`,11,0,`動詞`,`/pʊt/`,`放置，放`,`Put your toys in the big box.`,`把你的玩具放進大盒子裡。`],
+      [264,`remember`,11,0,`動詞`,`/rɪˈmɛmbər/`,`記得，記住`,`Remember to wash your hands after playing.`,`玩完之後記得要洗手。`],
+      [265,`say`,11,0,`動詞`,`/seɪ/`,`說，講`,`Say hello to your teacher every morning.`,`每天早上都要跟老師說早安。`],
+      [266,`sell`,11,0,`動詞`,`/sɛl/`,`賣，銷售`,`They sell fresh fruit at the store.`,`他們在商店裡賣新鮮水果。`],
+      [267,`send`,11,0,`動詞`,`/sɛnd/`,`寄送，發送`,`I will send a birthday card to my grandma.`,`我要寄一張生日卡片給奶奶。`],
+      [268,`show`,11,0,`動詞，名詞`,`/ʃoʊ/`,`展示，給我看`,`Show me your new drawing, please.`,`請給我看你畫的新圖畫。`],
+      [269,`sit`,11,0,`動詞`,`/sɪt/`,`坐，坐下`,`Sit down and open your English book.`,`坐下來並打開你的英文課本。`],
+      [270,`smile`,11,0,`名詞，動詞`,`/smaɪl/`,`微笑`,`She has a bright and happy smile.`,`她有一個燦爛又開心的微笑。`],
+      [271,`speak`,11,0,`動詞`,`/spiːk/`,`說話，講`,`We speak English in English class.`,`我們在英文課上說英文。`],
+      [272,`stand`,11,0,`動詞，名詞`,`/stænd/`,`站立`,`Please stand up when the teacher comes in.`,`老師進來的時候請起立。`],
+      [273,`start`,11,0,`動詞，名詞`,`/stɑːrt/`,`開始，啟動`,`Let us start our morning reading now.`,`我們現在開始早自習閱讀吧。`],
+
+      [274,`dress`,12,0,`名詞，動詞`,`/dres/`,`洋裝，穿衣服`,`She wears a pretty pink dress today.`,`她今天穿了一件漂亮的粉紅色洋裝。`],
+      [275,`hat`,12,0,`名詞`,`/hæt/`,`帽子`,`Wear a hat when it is sunny outside.`,`外面太陽很大時要戴帽子。`],
+      [276,`jacket`,12,0,`名詞`,`/ˈdʒækɪt/`,`夾克，外套`,`Put on your jacket because it is cold.`,`外面很冷，穿上你的外套。`],
+      [277,`shirt`,12,0,`名詞`,`/ʃɜːrt/`,`襯衫`,`He wears a clean white shirt to school.`,`他穿著一件乾淨的白襯衫去上學。`],
+      [278,`shoes`,12,0,`名詞`,`無音標`,`鞋子`,`Take off your shoes before entering the house.`,`進門前請脫掉鞋子。`],
+      [279,`shorts`,12,0,`名詞`,`無音標`,`短褲`,`He wears shorts in hot summer.`,`他在炎熱的夏天穿短褲。`],
+      [280,`skirt`,12,0,`名詞`,`/skɜːrt/`,`裙子`,`She wore a blue skirt to the party.`,`她穿了一條藍色裙子去參加派對。`],
+      [281,`T-shirt`,12,0,`名詞`,`無音標`,`運動衫`,`I like your yellow T-shirt.`,`我喜歡你的黃色運動衫。`],
+      [282,`coat`,12,0,`名詞`,`/koʊt/`,`外套，大衣`,`Wear your warm coat in winter.`,`冬天要穿上溫暖的大衣。`],
+      [283,`boot`,12,0,`名詞`,`/buːt/`,`靴子`,`Wear rain boots on a rainy day.`,`下雨天要穿雨靴。`],
+      [284,`pocket`,12,0,`名詞`,`/ˈpɑkɪt/`,`口袋`,`I keep my eraser in my pocket.`,`我把橡皮擦放在口袋裡。`],
+      [285,`clothes`,12,0,`名詞`,`/kloʊðz/`,`衣服，服裝`,`Put your clean clothes in the bedroom.`,`把乾淨的衣服放進臥室裡。`],
+      [286,`belt`,12,0,`名詞`,`/bɛlt/`,`皮帶，安全帶`,`Fasten your seat belt in the car.`,`搭車的時候要繫好安全帶。`],
+      [287,`cap`,12,0,`名詞`,`/kæp/`,`帽子，瓶蓋`,`He wears a red baseball cap.`,`他戴著一頂紅色的棒球帽。`],
+
+      [288,`bad`,13,0,`形容詞`,`/bæd/`,`不好的，壞的`,`Eating too much candy is bad for teeth.`,`吃太多糖果對牙齒不好。`],
+      [289,`beautiful`,13,0,`形容詞`,`/ˈbjuːtɪfəl/`,`美麗的，漂亮的`,`The flowers in the garden are beautiful.`,`花園裡的花非常美麗。`],
+      [290,`big`,13,0,`形容詞`,`/bɪɡ/`,`大的`,`The elephant is a very big animal.`,`大象是一種非常大的動物。`],
+      [291,`clean`,13,0,`形容詞，動詞`,`/kliːn/`,`乾淨的，打掃`,`Our classroom is clean and tidy.`,`我們的教室乾淨又整齊。`],
+      [292,`cloudy`,13,0,`形容詞`,`無音標`,`多雲的`,`It is cloudy today, but not rainy.`,`今天多雲，不過沒有下雨。`],
+      [293,`cold`,13,0,`形容詞，名詞`,`/koʊld/`,`冷的，感冒`,`The water in the cup is very cold.`,`杯子裡的水非常冰冷。`],
+      [294,`cool`,13,0,`形容詞`,`/kuːl/`,`涼爽的，酷的`,`The weather is cool in autumn.`,`秋天的天氣很涼爽。`],
+      [295,`cute`,13,0,`形容詞`,`無音標`,`可愛的`,`That little puppy is so cute.`,`那隻小狗好可愛。`],
+      [296,`fat`,13,0,`形容詞，名詞`,`/fæt/`,`胖的`,`My orange cat is a little fat.`,`我的橘貓有一點胖胖的。`],
+      [297,`handsome`,13,0,`形容詞`,`無音標`,`英俊的`,`Her big brother is very handsome.`,`她的大哥哥很英俊。`],
+      [298,`hot`,13,0,`形容詞`,`/hɑːt/`,`熱的，燙的`,`Be careful, the soup is very hot.`,`小心，這碗湯很燙。`],
+      [299,`long`,13,0,`形容詞`,`/lɔːŋ/`,`長的`,`She has long hair and big eyes.`,`她有長長的頭髮和大大的眼睛。`],
+      [300,`new`,13,0,`形容詞`,`/nuː/`,`新的`,`I got a new book bag for school.`,`我得到了一個上學用的新書包。`],
+      [301,`nice`,13,0,`形容詞`,`/naɪs/`,`不錯的，親切的`,`It is a nice sunny day today.`,`今天是個陽光很好的日子。`],
+      [302,`old`,13,0,`形容詞`,`/oʊld/`,`舊的，老的`,`My grandpa has an old story book.`,`我爺爺有一本舊的故事書。`],
+      [303,`rainy`,13,0,`形容詞`,`無音標`,`下雨的`,`Bring your jacket on a rainy day.`,`下雨天出門記得帶外套。`],
+      [304,`short`,13,0,`形容詞`,`/ʃɔːrt/`,`短的，矮的`,`My pencil is short, so I need a new one.`,`我的鉛筆變短了，所以需要新的。`],
+      [305,`small`,13,0,`形容詞`,`/smɔːl/`,`小的`,`A mouse is a very small animal.`,`老鼠是一種非常小的動物。`],
+      [306,`smart`,13,0,`形容詞`,`/smɑːrt/`,`聰明的`,`She is a smart girl who loves reading.`,`她是一個喜歡閱讀的聰明女孩。`],
+      [307,`sunny`,13,0,`形容詞`,`無音標`,`晴朗的`,`Let us play outside on this sunny day.`,`趁著今天晴朗，我們到外面玩吧。`],
+      [308,`tall`,13,0,`形容詞`,`/tɔːl/`,`高的`,`There is a tall tree behind our school.`,`我們學校後面有一棵高大的樹。`],
+      [309,`thin`,13,0,`形容詞`,`/θɪn/`,`瘦的，薄的`,`This comic book is very thin.`,`這本漫畫書非常薄。`],
+      [310,`warm`,13,0,`形容詞`,`/wɔːrm/`,`溫暖的`,`The weather is warm in spring.`,`春天的天氣很溫暖。`],
+      [311,`windy`,13,0,`形容詞`,`無音標`,`有風的`,`It is windy, so let us fly a kite.`,`今天風很大，我們去放風箏吧。`],
+      [312,`easy`,13,0,`形容詞`,`/ˈizi/`,`容易的，簡單的`,`This English quiz is very easy for me.`,`這次英文小測驗對我來說很簡單。`],
+      [313,`hard`,13,0,`形容詞，副詞`,`/hɑːrd/`,`困難的，硬的，努力地`,`I study hard for my math test.`,`我為了數學考試很努力讀書。`],
+      [314,`fast`,13,0,`形容詞，副詞`,`/fæst/`,`快的，快速地`,`A tiger can run very fast.`,`老虎可以跑得非常快。`],
+      [315,`slow`,13,0,`形容詞`,`/sloʊ/`,`慢的`,`The school bus is a little slow today.`,`今天校車開得有一點慢。`],
+      [316,`high`,13,0,`形容詞`,`/haɪ/`,`高的`,`Our kite can fly very high in the sky.`,`我們的風箏在天上飛得很高。`],
+      [317,`low`,13,0,`形容詞`,`/loʊ/`,`低的，矮的`,`Speak in a low voice inside the library.`,`在圖書館裡面請小聲說話。`],
+      [318,`heavy`,13,0,`形容詞`,`/ˈhɛvi/`,`重的`,`My book bag is very heavy today.`,`我今天的書包非常重。`],
+      [319,`light`,13,0,`名詞，形容詞`,`/laɪt/`,`光，燈，輕的`,`Turn on the light when you read books.`,`看書的時候要把燈打開。`],
+      [320,`young`,13,0,`形容詞`,`/jʌŋ/`,`年輕的`,`Our new music teacher is very young.`,`我們的新音樂老師很年輕。`],
+      [321,`rich`,13,1,`形容詞`,`/rɪtʃ/`,`富有的，豐富的`,`Oranges are rich in good fruit juice.`,`柳橙含有豐富的水果原汁。`],
+      [322,`poor`,13,1,`形容詞`,`/pʊr/`,`貧窮的，可憐的`,`The poor little dog lost its home.`,`那隻可憐的小狗找不到家了。`],
+      [323,`strong`,13,0,`形容詞`,`/strɔːŋ/`,`強壯的`,`Drink milk to grow tall and strong.`,`多喝牛奶才會長得又高又壯。`],
+      [324,`weak`,13,0,`形容詞`,`/wiːk/`,`弱的，虛弱的`,`The sick little bird looks weak.`,`生病的小鳥看起來很虛弱。`],
+      [325,`safe`,13,0,`形容詞`,`/seɪf/`,`安全的`,`Walk on the side of the road to stay safe.`,`走在路邊才能保持安全。`],
+      [326,`dangerous`,13,1,`形容詞`,`/ˈdeɪndʒərəs/`,`危險的`,`Do not run on the stairs, it is dangerous.`,`不要在樓梯上奔跑，那樣很危險。`],
+      [327,`full`,13,0,`形容詞`,`/fʊl/`,`滿的，飽的`,`My pencil box is full of colored pencils.`,`我的鉛筆盒裡裝滿了色鉛筆。`],
+      [328,`empty`,13,0,`形容詞，動詞`,`/ˈɛmpti/`,`空的，清空`,`My water bottle is empty now.`,`我的水壺現在已經空了。`],
+      [329,`same`,13,0,`形容詞`,`/seɪm/`,`相同的，一樣的`,`We have the same yellow book bag.`,`我們背著一模一樣的黃色書包。`],
+      [330,`different`,13,0,`形容詞`,`/ˈdɪfərənt/`,`不同的`,`Our school bags have different colors.`,`我們的書包有不同的顏色。`],
+      [331,`important`,13,0,`形容詞`,`/ɪmˈpɔːrtənt/`,`重要的`,`It is important to sleep early on school days.`,`上學日早點睡覺是很重要的。`],
+
+      [332,`art`,14,0,`名詞`,`/ɑːrt/`,`美術，藝術`,`We paint flowers in art class.`,`我們在美術課畫花朵。`],
+      [333,`Chinese`,14,0,`名詞，形容詞`,`無音標`,`中文`,`I speak Chinese with my family at home.`,`我在家裡和家人說中文。`],
+      [334,`English`,14,0,`名詞，形容詞`,`無音標`,`英文`,`We have English class on Monday and Wednesday.`,`我們星期一和星期三有英文課。`],
+      [335,`math`,14,0,`名詞`,`無音標`,`數學`,`Math is my favorite school subject.`,`數學是我最喜歡的科目。`],
+      [336,`P.E.`,14,0,`名詞`,`無音標`,`體育`,`We play basketball and run in P.E. class.`,`我們在體育課打籃球和跑步。`],
+      [337,`science`,14,0,`名詞`,`/ˈsaɪəns/`,`科學，自然科學`,`We learn about plants and animals in science class.`,`我們在自然科學課認識植物與動物。`],
+      [338,`history`,14,0,`名詞`,`/ˈhɪstəri/`,`歷史`,`I like reading fun stories about history.`,`我喜歡讀有趣的歷史故事。`],
+      [339,`music`,14,0,`名詞`,`/ˈmjuːzɪk/`,`音樂`,`I like listening to happy music.`,`我喜歡聽快樂的音樂。`],
+
+      [340,`baseball`,15,0,`名詞`,`無音標`,`棒球`,`He likes to play baseball after school.`,`他喜歡在放學後打棒球。`],
+      [341,`basketball`,15,0,`名詞`,`無音標`,`籃球`,`Let us play basketball in the park.`,`我們去公園打籃球吧。`],
+      [342,`dodgeball`,15,0,`名詞`,`無音標`,`躲避球`,`The students are playing dodgeball happily.`,`學生們正開心地玩躲避球。`],
+      [343,`sport`,15,0,`名詞`,`/spɔːrt/`,`運動`,`Swimming is my favorite summer sport.`,`游泳是我最喜歡的夏天運動。`],
+      [344,`game`,15,0,`名詞`,`/ɡeɪm/`,`遊戲，比賽`,`The children are playing a fun game.`,`小朋友們正在玩一個有趣的遊戲。`],
+      [345,`football`,15,0,`名詞`,`/ˈfʊtbɔːl/`,`足球`,`He plays football on Saturday morning.`,`他星期六早上會去踢足球。`],
+      [346,`tennis`,15,0,`名詞`,`/ˈtɛnɪs/`,`網球`,`She plays tennis with her dad on Sunday.`,`她星期天和爸爸一起打網球。`],
+      [347,`team`,15,0,`名詞`,`/tiːm/`,`團隊，隊伍`,`Our basketball team won the game today.`,`我們的籃球隊今天贏得了比賽。`],
+
+      [348,`bike`,16,0,`名詞，動詞`,`/baɪk/`,`腳踏車`,`I ride my bike in the park on weekends.`,`我週末會在公園騎腳踏車。`],
+      [349,`bus`,16,0,`名詞`,`/bʌs/`,`公車`,`I take the bus to school every morning.`,`我每天早上搭公車去上學。`],
+      [350,`car`,16,0,`名詞`,`/kɑr/`,`汽車`,`My mom bought a blue car.`,`我媽媽買了一輛藍色的汽車。`],
+      [351,`taxi`,16,0,`名詞`,`/ˈtæksi/`,`計程車`,`We took a yellow taxi on a rainy day.`,`下雨天我們搭了一輛黃色的計程車。`],
+      [352,`train`,16,0,`名詞，動詞`,`/treɪn/`,`火車`,`We take the train to visit our grandparents.`,`我們搭火車去拜訪爺爺奶奶。`],
+      [353,`plane`,16,0,`名詞`,`/pleɪn/`,`飛機`,`The big white plane flies in the sky.`,`大白飛機在天空中飛行。`],
+      [354,`boat`,16,0,`名詞`,`/boʊt/`,`船，小船`,`We rode a small boat on the lake.`,`我們在湖上搭了一艘小船。`],
+      [355,`ship`,16,0,`名詞`,`/ʃɪp/`,`船，大船`,`A big ship can carry many boxes.`,`一艘大船可以載運很多箱子。`],
+      [356,`truck`,16,0,`名詞`,`/trʌk/`,`卡車，貨車`,`The big red truck carries fresh fruit.`,`那輛紅色大卡車載著新鮮水果。`],
+      [357,`ticket`,16,0,`名詞`,`/ˈtɪkɪt/`,`票，車票`,`We bought zoo tickets at the gate.`,`我們在門口買了動物園的門票。`],
+
+      [358,`doctor`,17,0,`名詞`,`/ˈdɑːktər/`,`醫生`,`The doctor helped me when I was sick.`,`我生病的時候醫生幫助了我。`],
+      [359,`teacher`,17,0,`名詞`,`/ˈtiːtʃər/`,`老師`,`Our English teacher is very nice to us.`,`我們的英文老師對我們非常親切。`],
+      [360,`nurse`,17,0,`名詞，動詞`,`/nɜrs/`,`護士，護理師`,`The school nurse is very kind.`,`學校的護理師阿姨非常親切。`],
+      [361,`police`,17,1,`名詞`,`/pəˈlis/`,`警察，警方`,`The police help people cross busy streets.`,`警察會幫助大家安全過馬路。`],
+      [362,`driver`,17,0,`名詞`,`/ˈdraɪvər/`,`駕駛員，司機`,`The school bus driver says good morning to us.`,`校車司機叔叔會對我們說早安。`],
+      [363,`farmer`,17,0,`名詞`,`/ˈfɑːrmər/`,`農夫，農民`,`The farmer grows rice and vegetables.`,`農夫種植稻米和蔬菜。`],
+      [364,`singer`,17,0,`名詞`,`/ˈsɪŋər/`,`歌手`,`She wants to be a singer one day.`,`她將來想要成為一名歌手。`],
+      [365,`actor`,17,0,`名詞`,`/ˈæktər/`,`演員`,`He is a funny actor in that movie.`,`他是那部電影裡很搞笑的演員。`],
+      [366,`artist`,17,0,`名詞`,`/ˈɑːrtɪst/`,`藝術家`,`My sister likes drawing and wants to be an artist.`,`我妹妹喜歡畫畫，想成為藝術家。`],
+      [367,`writer`,17,0,`名詞`,`/ˈraɪtər/`,`作家，作者`,`The writer wrote a fun story for kids.`,`那位作家寫了一個適合小孩的有趣故事。`],
+
+      [368,`he`,18,0,`代名詞`,`/hiː/`,`他`,`He is my classmate and plays basketball well.`,`他是我的同學，籃球打得很好。`],
+      [369,`her`,18,0,`代名詞`,`無音標`,`她的`,`Her hair is long and black.`,`她的頭髮又長又黑。`],
+      [370,`his`,18,0,`代名詞`,`無音標`,`他的`,`This green pencil box is his.`,`這個綠色鉛筆盒是他的。`],
+      [371,`I`,18,0,`代名詞`,`/aɪ/`,`我`,`I like apples and bananas.`,`我喜歡蘋果和香蕉。`],
+      [372,`it`,18,0,`代名詞`,`/ɪt/`,`它`,`I like this dog, it is very cute.`,`我喜歡這隻狗，牠非常可愛。`],
+      [373,`me`,18,0,`代名詞`,`無音標`,`我`,`Please help me open the door.`,`請幫我把門打開。`],
+      [374,`my`,18,0,`代名詞`,`無音標`,`我的`,`My name is Amy.`,`我的名字叫艾咪。`],
+      [375,`she`,18,0,`代名詞`,`/ʃiː/`,`她`,`She is my sister and likes music.`,`她是我姊姊，很喜歡音樂。`],
+      [376,`they`,18,0,`代名詞`,`/ðeɪ/`,`他們，她們，它們`,`They are playing games in the park.`,`他們正在公園裡玩遊戲。`],
+      [377,`we`,18,0,`代名詞`,`/wiː/`,`我們`,`We have art class on Tuesday.`,`我們星期二有美術課。`],
+      [378,`you`,18,0,`代名詞`,`/juː/`,`你，你們`,`You are a very good friend.`,`你是一位非常好的朋友。`],
+      [379,`your`,18,0,`代名詞`,`無音標`,`你的，你們的`,`Is this your blue eraser?`,`這是你的藍色橡皮擦嗎？`],
+      [380,`myself`,18,1,`代名詞`,`/maɪˈsɛlf/`,`我自己`,`I can clean my bedroom by myself.`,`我可以自己整理我的臥室。`],
+      [381,`yourself`,18,1,`代名詞`,`/jɔːrˈself/`,`你自己`,`You can do your homework by yourself.`,`你可以自己完成功課。`],
+
+      [382,`fall`,19,0,`名詞，動詞`,`/fɔːl/`,`秋天，落下`,`Leaves turn yellow and fall in autumn.`,`秋天的時候樹葉會變黃並落下。`],
+      [383,`spring`,19,0,`名詞`,`/sprɪŋ/`,`春天`,`Many flowers open in warm spring.`,`溫暖的春天裡有許多花朵盛開。`],
+      [384,`summer`,19,0,`名詞`,`/ˈsʌmər/`,`夏天`,`We eat ice cream and swim in summer.`,`我們在夏天吃冰淇淋和游泳。`],
+      [385,`winter`,19,0,`名詞`,`/ˈwɪntər/`,`冬天`,`We wear warm coats in cold winter.`,`我們在寒冷的冬天穿溫暖的外套。`],
+      [386,`season`,19,0,`名詞`,`/ˈsiːzən/`,`季節`,`Spring is my favorite season of the year.`,`春天是一年當中我最喜歡的季節。`],
+      [387,`autumn`,19,0,`名詞`,`/ˈɔːtəm/`,`秋天，秋季`,`The weather is cool in autumn.`,`秋天的天氣很涼爽。`],
+
+      [388,`January`,20,0,`名詞`,`無音標`,`一月`,`January is the first month of the year.`,`一月是一年的第一個月。`],
+      [389,`February`,20,0,`名詞`,`無音標`,`二月`,`February is a short month with twenty eight days.`,`二月是一個比較短的月份。`],
+      [390,`March`,20,1,`名詞，動詞`,`/mɑːrtʃ/`,`三月`,`March is in spring and the weather gets warm.`,`三月在春天，天氣開始變暖。`],
+      [391,`April`,20,0,`名詞`,`無音標`,`四月`,`Flowers look beautiful in April.`,`四月的花朵看起來很美麗。`],
+      [392,`May`,20,0,`名詞，助動詞`,`/meɪ/`,`五月，可以`,`Mother Day is in May.`,`母親節在五月。`],
+      [393,`June`,20,0,`名詞`,`無音標`,`六月`,`Summer vacation starts after June.`,`六月之後暑假就快開始了。`],
+      [394,`July`,20,0,`名詞`,`無音標`,`七月`,`It is very hot and sunny in July.`,`七月天氣非常炎熱又晴朗。`],
+      [395,`August`,20,0,`名詞`,`無音標`,`八月`,`We went swimming at the beach in August.`,`我們八月去海邊游泳。`],
+      [396,`September`,20,0,`名詞`,`無音標`,`九月`,`The new school semester starts in September.`,`新的學期在九月開始。`],
+      [397,`October`,20,0,`名詞`,`無音標`,`十月`,`October is in the cool fall season.`,`十月是在涼爽的秋天。`],
+      [398,`November`,20,0,`名詞`,`無音標`,`十一月`,`The wind gets cool in November.`,`十一月的風變得涼涼的。`],
+      [399,`December`,20,0,`名詞`,`無音標`,`十二月`,`We wear coats in December.`,`我們在十二月穿大衣。`],
+      [400,`month`,20,0,`名詞`,`/mʌnθ/`,`月份，月`,`My birthday is in this month.`,`我的生日就在這個月。`],
+      [401,`year`,20,0,`名詞`,`/jɪr/`,`年，年份`,`There are four seasons in one year.`,`一年有四個季節。`],
+
+      [402,`how`,21,0,`副詞`,`/haʊ/`,`如何，怎樣`,`How old are you this year?`,`你今年幾歲了？`],
+      [403,`what`,21,0,`代名詞，限定詞`,`/wʌt/`,`什麼`,`What is your favorite food?`,`你最喜歡吃什麼食物？`],
+      [404,`when`,21,0,`副詞，連接詞`,`/wɛn/`,`何時，什麼時候`,`When is your birthday?`,`你的生日是什麼時候？`],
+      [405,`where`,21,0,`副詞`,`/wɛr/`,`哪裡，在哪裡`,`Where is my yellow pencil box?`,`我的黃色鉛筆盒在哪裡？`],
+      [406,`who`,21,0,`代名詞`,`/huː/`,`誰`,`Who is that boy in the red shirt?`,`那個穿紅襯衫的男孩是誰？`],
+      [407,`why`,21,0,`副詞`,`/waɪ/`,`為什麼`,`Why are you so happy today?`,`你今天為什麼這麼開心？`],
+      [408,`which`,21,0,`代名詞，限定詞`,`/wɪtʃ/`,`哪一個`,`Which book do you want to read?`,`你想要看哪一本書？`],
+
+      [409,`Monday`,22,0,`名詞`,`無音標`,`星期一`,`I go to school on Monday morning.`,`我星期一早上要去上學。`],
+      [410,`Tuesday`,22,0,`名詞`,`無音標`,`星期二`,`We have music class on Tuesday.`,`我們星期二有音樂課。`],
+      [411,`Wednesday`,22,0,`名詞`,`無音標`,`星期三`,`Wednesday is in the middle of the school week.`,`星期三是一週上學日的中間。`],
+      [412,`Thursday`,22,0,`名詞`,`無音標`,`星期四`,`I have P.E. class on Thursday afternoon.`,`我星期四下午有體育課。`],
+      [413,`Friday`,22,0,`名詞`,`無音標`,`星期五`,`Friday is my favorite school day.`,`星期五是我最喜歡的上學日。`],
+      [414,`Saturday`,22,0,`名詞`,`無音標`,`星期六`,`We do not have school on Saturday.`,`我們星期六不用去上學。`],
+      [415,`Sunday`,22,0,`名詞`,`無音標`,`星期天`,`My family goes to the park on Sunday.`,`我們全家人星期天去公園玩。`],
+      [416,`week`,22,0,`名詞`,`/wiːk/`,`星期，週`,`We go to school five days a week.`,`我們一個星期上學五天。`],
+      [417,`weekend`,22,0,`名詞`,`/ˈwiːˌkend/`,`週末`,`What do you want to do this weekend?`,`這個週末你想要做什麼？`],
+
+      [418,`at`,23,0,`介係詞`,`/æt/`,`在某處，在幾點`,`Our English class starts at nine.`,`我們的英文課九點開始。`],
+      [419,`by`,23,0,`介係詞`,`/baɪ/`,`經由，在旁邊`,`I go to school by bus with my friends.`,`我和朋友一起搭公車上學。`],
+      [420,`in`,23,0,`介係詞`,`/ɪn/`,`在裡面`,`My pens are in the pencil box.`,`我的筆在鉛筆盒裡面。`],
+      [421,`on`,23,0,`介係詞`,`/ɑːn/`,`在上面`,`The comic book is on the desk.`,`那本漫畫書在書桌上。`],
+      [422,`out`,23,0,`副詞`,`/aʊt/`,`向外，在外面`,`Let us go out and play basketball.`,`我們出去打籃球吧。`],
+      [423,`outside`,23,0,`副詞，介係詞`,`/ˌaʊtˈsaɪd/`,`外面，在外面`,`It is sunny and warm outside.`,`外面的天氣晴朗又溫暖。`],
+      [424,`under`,23,0,`介係詞`,`/ˈʌndər/`,`在下面`,`The cute cat is under the table.`,`那隻可愛的貓在桌子下面。`],
+      [425,`about`,23,0,`介係詞，副詞`,`/əˈbaʊt/`,`關於，大約`,`Tell me about your favorite animal.`,`跟我說說你最喜歡的動物。`],
+      [426,`above`,23,0,`介係詞`,`/əˈbʌv/`,`在上方`,`A bird is flying above the tall tree.`,`一隻鳥正飛在大樹上方。`],
+      [427,`after`,23,0,`介係詞，連接詞`,`/ˈæf.tər/`,`在之後`,`We play dodgeball after school.`,`我們放學之後玩躲避球。`],
+      [428,`before`,23,0,`介係詞，副詞`,`/bɪˈfɔr/`,`在之前`,`Finish your homework before dinner.`,`在吃晚餐之前完成功課。`],
+      [429,`behind`,23,0,`介係詞，副詞`,`/bɪˈhaɪnd/`,`在後面`,`The cat is hiding behind the door.`,`貓咪躲在門後面。`],
+      [430,`between`,23,0,`介係詞`,`/bɪˈtwiːn/`,`在兩者之間`,`The park is between the school and the library.`,`公園在學校和圖書館之間。`],
+      [431,`for`,23,0,`介係詞`,`/fɔːr/`,`為了，給`,`This birthday cake is for you.`,`這個生日蛋糕是給你的。`],
+      [432,`from`,23,0,`介係詞`,`/frʌm/`,`從，來自`,`I walk from my home to school.`,`我從家裡走路到學校。`],
+      [433,`near`,23,0,`介係詞`,`/nɪr/`,`靠近，在附近`,`The bookstore is near our school.`,`那家書店在我們學校附近。`],
+      [434,`with`,23,0,`介係詞`,`/wɪð/`,`和，跟，用`,`I write with a yellow pencil.`,`我用黃色鉛筆寫字。`],
+
+      [435,`angry`,24,0,`形容詞`,`/ˈæŋɡri/`,`生氣的`,`Do not be angry, let us talk nicely.`,`不要生氣，我們好好說話吧。`],
+      [436,`happy`,24,0,`形容詞`,`/ˈhæpi/`,`高興的，快樂的`,`I am very happy to see my friends.`,`看到朋友們我感到非常開心。`],
+      [437,`hungry`,24,0,`形容詞`,`無音標`,`餓的`,`I am hungry, let us eat lunch.`,`我餓了，我們吃午餐吧。`],
+      [438,`sad`,24,0,`形容詞`,`/sæd/`,`悲傷的，難過的`,`She felt sad when her toy broke.`,`玩具壞掉的時候她覺得很難過。`],
+      [439,`sick`,24,0,`形容詞`,`/sɪk/`,`生病的`,`Stay home and rest if you feel sick.`,`如果覺得生病了，就在家裡休息。`],
+      [440,`sorry`,24,0,`形容詞`,`/ˈsɑːri/`,`抱歉的，對不起`,`I am sorry I forgot your book.`,`對不起，我忘記帶你的書了。`],
+      [441,`thirsty`,24,0,`形容詞`,`無音標`,`渴的`,`I am thirsty after running in P.E. class.`,`體育課跑步後我覺得好渴。`],
+      [442,`tired`,24,0,`形容詞`,`無音標`,`累的`,`She feels tired after swimming.`,`她游泳之後覺得很累。`],
+      [443,`afraid`,24,0,`形容詞`,`/əˈfreɪd/`,`害怕的`,`Do not be afraid of the dark.`,`不要害怕黑暗。`],
+      [444,`glad`,24,0,`形容詞`,`/ɡlæd/`,`高興的，樂意的`,`I am glad to help my classmates.`,`我很樂意幫忙我的同學。`],
+      [445,`nervous`,24,0,`形容詞`,`/ˈnɜːrvəs/`,`緊張的`,`I feel nervous before a big test.`,`大考之前我會覺得有點緊張。`],
+      [446,`proud`,24,1,`形容詞`,`/praʊd/`,`驕傲的，自豪的`,`My parents are proud of my good work.`,`我爸媽對我的好表現感到很驕傲。`],
+      [447,`calm`,24,0,`形容詞，動詞`,`/kɑːm/`,`冷靜的，平靜的`,`Take a deep breath and stay calm.`,`深呼吸，保持冷靜。`],
+
+      [448,`a`,25,0,`冠詞`,`/ə/`,`一個`,`I saw a cute dog in the park.`,`我在公園看到一隻可愛的狗。`],
+      [449,`an`,25,0,`冠詞`,`無音標`,`一個`,`I ate an egg and an apple today.`,`我今天吃了一顆蛋和一顆蘋果。`],
+      [450,`and`,25,0,`連接詞`,`/ænd/`,`和，及`,`I bought apples and oranges at the store.`,`我在商店買了蘋果和柳橙。`],
+      [451,`bag`,25,0,`名詞`,`/bæɡ/`,`袋子，包包`,`Put your water bottle in your bag.`,`把水壺放進你的袋子裡。`],
+      [452,`ball`,25,0,`名詞`,`/bɔːl/`,`球`,`He kicked the red ball on the grass.`,`他在草地上踢那顆紅色的球。`],
+      [453,`bed`,25,0,`名詞`,`/bɛd/`,`床`,`It is nine o clock, time to go to bed.`,`九點了，該上床睡覺了。`],
+      [454,`birthday`,25,0,`名詞`,`無音標`,`生日`,`Happy birthday to you, my friend.`,`祝你生日快樂，我的朋友。`],
+      [455,`box`,25,0,`名詞，動詞`,`/bɑːks/`,`盒子，箱子`,`The birthday gift is in a red box.`,`生日禮物裝在一個紅色的盒子裡。`],
+      [456,`can`,25,0,`助動詞，名詞`,`/kæn/`,`可以，能夠，罐頭`,`I can swim and ride a bike.`,`我會游泳，也會騎腳踏車。`],
+      [457,`CD`,25,0,`名詞`,`無音標`,`光碟`,`We listen to an English music CD in class.`,`我們在課堂上聽英文音樂光碟。`],
+      [458,`comic book`,25,0,`名詞`,`無音標`,`漫畫書`,`He likes reading funny comic books.`,`他喜歡看有趣的漫畫書。`],
+      [459,`day`,25,0,`名詞`,`/deɪ/`,`日，天，日子`,`Have a nice day at school.`,`祝你在學校有美好的一天。`],
+      [460,`do`,25,0,`動詞，助動詞`,`/duː/`,`做，進行`,`I need to do my homework after school.`,`我放學後需要寫功課。`],
+      [461,`does`,25,0,`動詞`,`無音標`,`做`,`What does your sister want to eat?`,`你妹妹想要吃什麼？`],
+      [462,`dollar`,25,0,`名詞`,`/ˈdɑːlər/`,`元`,`This comic book costs ten dollars.`,`這本漫畫書要十元。`],
+      [463,`door`,25,0,`名詞`,`/dɔːr/`,`門`,`Please close the classroom door.`,`請把教室的門關上。`],
+      [464,`flower`,25,0,`名詞`,`/ˈflaʊər/`,`花`,`The pink flowers in the garden are pretty.`,`花園裡的粉紅花朵很漂亮。`],
+      [465,`great`,25,0,`形容詞`,`/ɡreɪt/`,`很棒的，偉大的`,`That is a great idea for our game.`,`對我們的遊戲來說，那是個很棒的主意。`],
+      [466,`here`,25,0,`副詞`,`/hɪr/`,`這裡`,`Come here and look at this cute cat.`,`來這裡看看這隻可愛的貓。`],
+      [467,`key`,25,0,`名詞，形容詞`,`/kiː/`,`鑰匙，關鍵的`,`Put your house key safely in your bag.`,`把家裡的鑰匙好好放進書包裡。`],
+      [468,`kite`,25,0,`名詞`,`無音標`,`風箏`,`Let us fly a colorful kite in the park.`,`我們去公園放五顏六色的風箏吧。`],
+      [469,`may`,25,0,`助動詞`,`/meɪ/`,`可以，可能`,`May I go to the bathroom, please?`,`請問我可以去洗手間嗎？`],
+      [470,`name`,25,0,`名詞，動詞`,`/neɪm/`,`名字，命名`,`Write your name at the top of the page.`,`把你的名字寫在那一頁的最上方。`],
+      [471,`no`,25,0,`副詞，限定詞`,`/noʊ/`,`不，沒有`,`No, thank you, I am full now.`,`不用了，謝謝你，我已經吃飽了。`],
+      [472,`not`,25,0,`副詞`,`/nɑːt/`,`不，沒有`,`I am not tired after the game.`,`比賽之後我一點都不累。`],
+      [473,`ok`,25,0,`形容詞，副詞`,`無音標`,`好，沒問題`,`Are you OK after running?`,`跑完步後你還好嗎？`],
+      [474,`some`,25,0,`限定詞`,`/sʌm/`,`一些`,`Can I have some cold water, please?`,`請問我可以喝一些冷水嗎？`],
+      [475,`table`,25,0,`名詞`,`/ˈteɪbəl/`,`桌子`,`Put the plates and soup on the table.`,`把盤子和湯放到桌子上。`],
+      [476,`telephone`,25,0,`名詞`,`/ˈtɛlɪfoʊn/`,`電話`,`The telephone in the living room is ringing.`,`客廳的電話正在響。`],
+      [477,`that`,25,0,`代名詞，限定詞`,`/ðæt/`,`那個`,`That yellow bird in the tree is cute.`,`樹上那隻黃色小鳥好可愛。`],
+      [478,`the`,25,0,`冠詞`,`/ðə/`,`這，那`,`The bright sun is in the blue sky.`,`明亮的太陽掛在藍天上。`],
+      [479,`there`,25,0,`副詞，代名詞`,`/ðɛr/`,`那裡，有`,`There are many children in the park.`,`公園裡有很多小朋友。`],
+      [480,`these`,25,0,`限定詞，代名詞`,`無音標`,`這些`,`These colorful pencils are mine.`,`這些彩色鉛筆是我的。`],
+      [481,`this`,25,0,`代名詞，限定詞`,`/ðɪs/`,`這個`,`This comic book is very interesting.`,`這本漫畫書非常有趣。`],
+      [482,`those`,25,0,`限定詞，代名詞`,`無音標`,`那些`,`Look at those birds flying in the sky.`,`看那些正在天空飛翔的鳥兒。`],
+      [483,`today`,25,0,`名詞，副詞`,`/təˈdeɪ/`,`今天`,`Today is Friday, and we have art class.`,`今天是星期五，我們有美術課。`],
+      [484,`too`,25,0,`副詞`,`/tuː/`,`也，太`,`I like ice cream, and my sister likes it too.`,`我喜歡冰淇淋，我妹妹也喜歡。`],
+      [485,`toy`,25,0,`名詞`,`/tɔɪ/`,`玩具`,`Share your toys with your little brother.`,`把你的玩具和弟弟一起分享。`],
+      [486,`tree`,25,0,`名詞`,`/triː/`,`樹，樹木`,`We sit under the big green tree.`,`我們坐在綠色的大樹下。`],
+      [487,`TV`,25,0,`名詞`,`無音標`,`電視`,`Do not watch too much TV after dinner.`,`晚餐後不要看太久的電視。`],
+      [488,`very`,25,0,`副詞`,`/ˈvɛri/`,`非常，很`,`This chocolate cake is very delicious.`,`這個巧克力蛋糕非常好吃。`],
+      [489,`weather`,25,0,`名詞`,`/ˈwɛðər/`,`天氣`,`The weather is sunny and warm today.`,`今天的天氣晴朗又溫暖。`],
+      [490,`window`,25,0,`名詞`,`/ˈwɪndoʊ/`,`窗戶`,`Open the window to let fresh air in.`,`打開窗戶讓新鮮空氣進來。`],
+      [491,`yes`,25,0,`感嘆詞`,`/jɛs/`,`是，對`,`Yes, I finished my homework.`,`是的，我寫完功課了。`],
+      [492,`thing`,25,0,`名詞`,`/θɪŋ/`,`東西，事物`,`Put your things away before bed.`,`睡覺前把自己的東西收好。`],
+      [493,`time`,25,0,`名詞`,`/taɪm/`,`時間，次數`,`What time does our music class start?`,`我們的音樂課幾點開始呢？`],
+      [494,`place`,25,0,`名詞，動詞`,`/pleɪs/`,`地方，地點`,`The library is a quiet place to read.`,`圖書館是一個適合閱讀的安靜地方。`],
+      [495,`way`,25,0,`名詞`,`/weɪ/`,`方法，路`,`Can you show me the way to the park?`,`你可以告訴我去公園的路怎麼走嗎？`],
+      [496,`idea`,25,0,`名詞`,`/aɪˈdiːə/`,`想法，主意`,`Playing basketball after school is a good idea.`,`放學後去打籃球是個好主意。`],
+      [497,`problem`,25,1,`名詞`,`/ˈprɑːbləm/`,`問題，難題`,`Ask the teacher if you have a math problem.`,`如果你有數學問題，可以問老師。`],
+      [498,`question`,25,0,`名詞，動詞`,`/ˈkwestʃən/`,`問題，疑問`,`Does anyone have a question about this word?`,`有人對這個單字有問題嗎？`],
+      [499,`story`,25,0,`名詞`,`/ˈstɔːri/`,`故事`,`Grandma tells me a bedtime story every night.`,`奶奶每天晚上都會講睡前故事給我聽。`],
+      [500,`life`,25,1,`名詞`,`/laɪf/`,`生命，生活`,`We enjoy our happy school life every day.`,`我們每天都很享受開心的學校生活。`]
+    ];
+
+    const WORDS = RAW_WORDS.map(function(item) {
+      return {
+        id: item[0],
+        word: item[1],
+        catIdx: item[2],
+        catName: CATEGORIES[item[2]],
+        isAdv: item[3] === 1,
+        pos: item[4],
+        ipa: item[5],
+        zh: item[6],
+        exEn: item[7],
+        exZh: item[8]
+      };
+    });
+
+    const PAGE_SIZE = 12;
+
+    let appState = {
+      selectedCategory: 'all',
+      searchQuery: '',
+      onlyUnmastered: false,
+      globalMaskZh: false,
+      currentPage: 1,
+      masteredIds: [],
+      reviewIds: [],
+      maskedMap: {},
+      quizMode: 'en-to-zh',
+      quizCorrect: 0,
+      quizTotal: 0
+    };
+
+    let currentQuiz = null;
+    let quizAnswered = false;
+    let quizPoolOverride = null;
+
+    function getMasteredSet() {
+      return new Set(appState.masteredIds);
+    }
+
+    function getReviewSet() {
+      return new Set(appState.reviewIds);
+    }
+
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState({
+          selectedCategory: appState.selectedCategory,
+          onlyUnmastered: appState.onlyUnmastered,
+          globalMaskZh: appState.globalMaskZh,
+          currentPage: appState.currentPage,
+          masteredIds: appState.masteredIds,
+          reviewIds: appState.reviewIds,
+          quizMode: appState.quizMode,
+          quizCorrect: appState.quizCorrect,
+          quizTotal: appState.quizTotal
+        }).catch(function() {});
+      }
+    }
+
+    function getFilteredWords() {
+      const masteredSet = getMasteredSet();
+      const q = appState.searchQuery.trim().toLowerCase();
+      return WORDS.filter(function(w) {
+        if (appState.selectedCategory !== 'all' && String(w.catIdx) !== String(appState.selectedCategory)) {
+          return false;
+        }
+        if (appState.onlyUnmastered && masteredSet.has(w.id)) {
+          return false;
+        }
+        if (q) {
+          const matchEn = w.word.toLowerCase().indexOf(q) !== -1;
+          const matchZh = w.zh.indexOf(q) !== -1;
+          if (!matchEn && !matchZh) return false;
+        }
+        return true;
+      });
+    }
+
+    function populateCategorySelect() {
+      const sel = document.getElementById('category-select');
+      if (!sel) return;
+      let html = `<option value="all">全部主題：共 ${WORDS.length} 字</option>`;
+      CATEGORIES.forEach(function(cat, idx) {
+        const count = WORDS.filter(function(w) { return w.catIdx === idx; }).length;
+        html += `<option value="${idx}">${idx + 1}. ${cat}：${count} 字</option>`;
+      });
+      sel.innerHTML = html;
+      sel.value = String(appState.selectedCategory);
+    }
+
+    function renderProgressPanel() {
+      const masteredSet = getMasteredSet();
+      const reviewSet = getReviewSet();
+      const total = WORDS.length;
+      const masteredCount = masteredSet.size;
+      const unmasteredCount = total - masteredCount;
+      const pct = Math.round((masteredCount / total) * 100);
+      const suggestedSets = Math.ceil(unmasteredCount / 10);
+
+      const rateEl = document.getElementById('metric-rate');
+      const rateDetailEl = document.getElementById('metric-rate-detail');
+      const barFill = document.getElementById('progress-bar-fill');
+      const unmasteredEl = document.getElementById('metric-unmastered');
+      const reviewFlagEl = document.getElementById('metric-review-flag');
+      const setsEl = document.getElementById('metric-sets');
+      const setsDetailEl = document.getElementById('metric-sets-detail');
+
+      if (rateEl) rateEl.textContent = `${pct}%`;
+      if (rateDetailEl) rateDetailEl.textContent = `已記住 ${masteredCount} 字，總共 ${total} 字。`;
+      if (barFill) barFill.style.width = `${pct}%`;
+      if (unmasteredEl) unmasteredEl.textContent = `${unmasteredCount} 字`;
+      if (reviewFlagEl) reviewFlagEl.textContent = `標記再複習一次：${reviewSet.size} 字。`;
+      if (setsEl) setsEl.textContent = `${suggestedSets} 組`;
+      if (setsDetailEl) {
+        if (unmasteredCount === 0) {
+          setsDetailEl.textContent = `全部 500 字都已經記住了，可以到隨堂測驗挑戰看看。`;
+        } else {
+          const todayRec = Math.min(2, suggestedSets);
+          setsDetailEl.textContent = `每組 10 個單字，今天建議先完成 ${todayRec} 組。`;
+        }
+      }
+
+      const chipsEl = document.getElementById('pending-list-chips');
+      const queueDescEl = document.getElementById('queue-desc');
+      if (!chipsEl) return;
+
+      const reviewWords = WORDS.filter(function(w) { return reviewSet.has(w.id); });
+      const unmasteredWords = WORDS.filter(function(w) { return !masteredSet.has(w.id) && !reviewSet.has(w.id); });
+      const queueList = reviewWords.concat(unmasteredWords).slice(0, 12);
+
+      if (queueList.length === 0) {
+        if (queueDescEl) queueDescEl.textContent = `目前沒有待複習的單字，表現非常棒。`;
+        chipsEl.innerHTML = `<span class="stat-pill">所有單字皆已熟練</span>`;
+        return;
+      }
+
+      if (queueDescEl) {
+        queueDescEl.textContent = reviewWords.length > 0
+          ? `優先顯示標記為再複習一次的 ${reviewWords.length} 個單字，點選可快速跳轉練習。`
+          : `從尚未記住的單字中挑選前 12 個，點選可快速定位到卡片。`;
+      }
+
+      chipsEl.innerHTML = queueList.map(function(w) {
+        const badge = reviewSet.has(w.id) ? `再練：` : ``;
+        return `<button type="button" class="queue-chip" onclick="focusWordCard(${w.id})">${badge}${w.word}，${w.zh}</button>`;
+      }).join('');
+    }
+
+    function renderCards() {
+      const container = document.getElementById('cards-container');
+      const filtered = getFilteredWords();
+      const totalFiltered = filtered.length;
+
+      const filteredPill = document.getElementById('filtered-count-pill');
+      if (filteredPill) filteredPill.textContent = `目前顯示：${totalFiltered} 字`;
+
+      const totalPages = Math.max(1, Math.ceil(totalFiltered / PAGE_SIZE));
+      if (appState.currentPage > totalPages) appState.currentPage = totalPages;
+      if (appState.currentPage < 1) appState.currentPage = 1;
+
+      const startIdx = (appState.currentPage - 1) * PAGE_SIZE;
+      const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+
+      const rangeLabel = document.getElementById('cards-range-label');
+      const pageIndicator = document.getElementById('page-indicator');
+      const prevBtn = document.getElementById('prev-page-btn');
+      const nextBtn = document.getElementById('next-page-btn');
+
+      if (rangeLabel) {
+        rangeLabel.textContent = totalFiltered === 0
+          ? `目前沒有符合條件的單字`
+          : `第 ${startIdx + 1} 到 ${startIdx + pageItems.length} 字，共 ${totalFiltered} 字`;
+      }
+      if (pageIndicator) pageIndicator.textContent = `第 ${appState.currentPage} 頁，共 ${totalPages} 頁`;
+      if (prevBtn) prevBtn.disabled = appState.currentPage <= 1;
+      if (nextBtn) nextBtn.disabled = appState.currentPage >= totalPages;
+
+      if (!container) return;
+
+      if (pageItems.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <p style="margin: 0; font-weight: 700; font-size: 1.2rem;">找不到符合條件的單字。</p>
+            <p style="margin: 0; color: var(--on-surface-variant);">可以試著切換回全部主題，或關閉只看還沒熟的字開關。</p>
+            <button type="button" class="btn btn-primary" onclick="clearFilters()">顯示全部單字</button>
+          </div>
+        `;
+        return;
+      }
+
+      const masteredSet = getMasteredSet();
+      const reviewSet = getReviewSet();
+
+      container.innerHTML = pageItems.map(function(w) {
+        const isMastered = masteredSet.has(w.id);
+        const isReview = reviewSet.has(w.id);
+        const isMasked = appState.globalMaskZh ? !appState.maskedMap['unmask_' + w.id] : !!appState.maskedMap['mask_' + w.id];
+
+        const advTag = w.isAdv ? `<span class="tag-pill tag-adv">進階補充字</span>` : ``;
+        const statusTag = isMastered
+          ? `<span class="tag-pill tag-status-done">已記住</span>`
+          : (isReview ? `<span class="tag-pill tag-adv">再複習中</span>` : ``);
+
+        const zhContent = isMasked
+          ? `<p class="zh-masked-tip">中文已遮住，請先回想意思再點開檢查。</p>`
+          : `<p class="zh-meaning">${w.zh}</p>`;
+
+        const exZhContent = isMasked
+          ? `<p class="ex-zh">中文翻譯已遮住。</p>`
+          : `<p class="ex-zh">${w.exZh}</p>`;
+
+        const maskBtnText = isMasked ? `顯示中文` : `遮住中文自我測試`;
+        const masteredBtnText = isMastered ? `取消已記住` : `已記住`;
+        const masteredBtnClass = isMastered ? `btn-positive` : `btn-primary`;
+
+        return `
+          <article class="word-card ${isMastered ? 'is-mastered' : ''}" id="word-card-${w.id}">
+            <div class="word-card-top">
+              <div class="badge-row">
+                <span class="tag-pill tag-cat">${w.catName}</span>
+                <span class="tag-pill tag-pos">${w.pos}</span>
+                ${advTag}
+                ${statusTag}
+              </div>
+              <button type="button" class="speak-btn" onclick="speakWord('${w.id}')" aria-label="朗讀單字 ${w.word}" title="聽發音">
+                <i data-lucide="volume-2" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="word-main">
+              <h3 class="word-en">${w.word}</h3>
+              <span class="word-ipa">${w.ipa}</span>
+            </div>
+
+            <div class="zh-box">
+              ${zhContent}
+            </div>
+
+            <div class="example-box">
+              <p class="ex-en">${w.exEn}</p>
+              ${exZhContent}
+            </div>
+
+            <div class="card-actions">
+              <button type="button" class="btn btn-soft" onclick="toggleCardMask(${w.id})">${maskBtnText}</button>
+              <button type="button" class="btn ${masteredBtnClass}" onclick="markMastered(${w.id})">${masteredBtnText}</button>
+              <button type="button" class="btn btn-warning" onclick="markReviewAgain(${w.id})">再複習一次</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function speakWord(id) {
+      const target = WORDS.find(function(w) { return String(w.id) === String(id); });
+      if (!target || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(target.word);
+        utter.lang = 'en-US';
+        utter.rate = 0.85;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function toggleCardMask(id) {
+      if (appState.globalMaskZh) {
+        const key = 'unmask_' + id;
+        appState.maskedMap[key] = !appState.maskedMap[key];
+      } else {
+        const key = 'mask_' + id;
+        appState.maskedMap[key] = !appState.maskedMap[key];
+      }
+      renderCards();
+    }
+
+    function toggleGlobalMask() {
+      appState.globalMaskZh = !appState.globalMaskZh;
+      appState.maskedMap = {};
+      const btn = document.getElementById('global-mask-btn');
+      if (btn) {
+        btn.classList.toggle('is-active', appState.globalMaskZh);
+        btn.setAttribute('aria-pressed', appState.globalMaskZh ? 'true' : 'false');
+      }
+      renderCards();
+      saveState();
+    }
+
+    function markMastered(id) {
+      const masteredSet = getMasteredSet();
+      const reviewSet = getReviewSet();
+      if (masteredSet.has(id)) {
+        masteredSet.delete(id);
+      } else {
+        masteredSet.add(id);
+        reviewSet.delete(id);
+      }
+      appState.masteredIds = Array.from(masteredSet);
+      appState.reviewIds = Array.from(reviewSet);
+      renderProgressPanel();
+      renderCards();
+      saveState();
+    }
+
+    function markReviewAgain(id) {
+      const masteredSet = getMasteredSet();
+      const reviewSet = getReviewSet();
+      masteredSet.delete(id);
+      reviewSet.add(id);
+      appState.masteredIds = Array.from(masteredSet);
+      appState.reviewIds = Array.from(reviewSet);
+      renderProgressPanel();
+      renderCards();
+      saveState();
+    }
+
+    function focusWordCard(id) {
+      const w = WORDS.find(function(item) { return item.id === id; });
+      if (!w) return;
+      appState.selectedCategory = String(w.catIdx);
+      appState.searchQuery = '';
+      appState.onlyUnmastered = false;
+
+      const sel = document.getElementById('category-select');
+      const searchEl = document.getElementById('search-input');
+      const toggleBtn = document.getElementById('unmastered-toggle');
+      if (sel) sel.value = String(w.catIdx);
+      if (searchEl) searchEl.value = '';
+      if (toggleBtn) {
+        toggleBtn.classList.remove('is-active');
+        toggleBtn.setAttribute('aria-pressed', 'false');
+      }
+
+      const filtered = getFilteredWords();
+      const pos = filtered.findIndex(function(item) { return item.id === id; });
+      appState.currentPage = pos >= 0 ? Math.floor(pos / PAGE_SIZE) + 1 : 1;
+
+      renderCards();
+      saveState();
+
+      const cardEl = document.getElementById('word-card-' + id);
+      if (cardEl) {
+        cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        jumpToSection('cards-section');
+      }
+    }
+
+    function onCategoryChange(val) {
+      appState.selectedCategory = val;
+      appState.currentPage = 1;
+      quizPoolOverride = null;
+      renderCards();
+      nextQuizQuestion();
+      saveState();
+    }
+
+    function onSearchChange(val) {
+      appState.searchQuery = val;
+      appState.currentPage = 1;
+      renderCards();
+    }
+
+    function toggleUnmasteredOnly() {
+      appState.onlyUnmastered = !appState.onlyUnmastered;
+      appState.currentPage = 1;
+      const btn = document.getElementById('unmastered-toggle');
+      if (btn) {
+        btn.classList.toggle('is-active', appState.onlyUnmastered);
+        btn.setAttribute('aria-pressed', appState.onlyUnmastered ? 'true' : 'false');
+      }
+      renderCards();
+      saveState();
+    }
+
+    function clearFilters() {
+      appState.selectedCategory = 'all';
+      appState.searchQuery = '';
+      appState.onlyUnmastered = false;
+      appState.currentPage = 1;
+      const sel = document.getElementById('category-select');
+      const searchEl = document.getElementById('search-input');
+      const toggleBtn = document.getElementById('unmastered-toggle');
+      if (sel) sel.value = 'all';
+      if (searchEl) searchEl.value = '';
+      if (toggleBtn) {
+        toggleBtn.classList.remove('is-active');
+        toggleBtn.setAttribute('aria-pressed', 'false');
+      }
+      renderCards();
+      saveState();
+    }
+
+    function changePage(delta) {
+      appState.currentPage += delta;
+      renderCards();
+      saveState();
+      jumpToSection('cards-section');
+    }
+
+    function jumpToSection(sectionId) {
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '再點一次確認重設';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = '重設學習紀錄';
+      appState.masteredIds = [];
+      appState.reviewIds = [];
+      appState.quizCorrect = 0;
+      appState.quizTotal = 0;
+      renderProgressPanel();
+      renderCards();
+      updateQuizScoreUI();
+      saveState();
+    }
+
+    /* Quiz Logic */
+    function setQuizMode(mode) {
+      appState.quizMode = mode;
+      const btnEn = document.getElementById('mode-en-zh');
+      const btnZh = document.getElementById('mode-zh-en');
+      if (btnEn) btnEn.classList.toggle('is-active', mode === 'en-to-zh');
+      if (btnZh) btnZh.classList.toggle('is-active', mode === 'zh-to-en');
+      nextQuizQuestion();
+      saveState();
+    }
+
+    function quizFromPending() {
+      const masteredSet = getMasteredSet();
+      const pending = WORDS.filter(function(w) { return !masteredSet.has(w.id); });
+      if (pending.length >= 4) {
+        quizPoolOverride = pending;
+      } else {
+        quizPoolOverride = null;
+      }
+      nextQuizQuestion();
+      jumpToSection('quiz-section');
+    }
+
+    function updateQuizScoreUI() {
+      const pill = document.getElementById('quiz-score-pill');
+      if (pill) {
+        pill.textContent = `本次答對：${appState.quizCorrect} 題，已作答：${appState.quizTotal} 題`;
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function nextQuizQuestion() {
+      let pool = quizPoolOverride;
+      if (!pool || pool.length < 4) {
+        const filtered = getFilteredWords();
+        pool = filtered.length >= 4 ? filtered : WORDS;
+      }
+
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      const distractorsPool = WORDS.filter(function(w) {
+        return w.id !== target.id && w.zh !== target.zh;
+      });
+      const distractors = shuffleArray(distractorsPool).slice(0, 3);
+      const options = shuffleArray([target].concat(distractors));
+
+      currentQuiz = {
+        target: target,
+        options: options,
+        mode: appState.quizMode
+      };
+      quizAnswered = false;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const body = document.getElementById('quiz-body');
+      if (!body || !currentQuiz) return;
+
+      const t = currentQuiz.target;
+      const isEnToZh = currentQuiz.mode === 'en-to-zh';
+      const promptLabel = isEnToZh
+        ? `看英文選中文，主題：${t.catName}，詞性：${t.pos}`
+        : `看中文選英文，主題：${t.catName}，詞性：${t.pos}`;
+      const promptWord = isEnToZh ? t.word : t.zh;
+      const subIpa = isEnToZh && t.ipa !== '無音標' ? `音標：${t.ipa}` : ``;
+
+      const optionsHtml = currentQuiz.options.map(function(opt, idx) {
+        const text = isEnToZh ? opt.zh : opt.word;
+        return `<button type="button" class="quiz-opt-btn" id="quiz-opt-${idx}" onclick="submitQuizAnswer(${opt.id}, ${idx})">${idx + 1}. ${text}</button>`;
+      }).join('');
+
+      body.innerHTML = `
+        <div class="quiz-prompt-box">
+          <span class="quiz-question-label">${promptLabel}</span>
+          <h3 class="quiz-question-word">${promptWord}</h3>
+          ${subIpa ? `<p style="margin: 0; color: var(--on-surface-variant); font-weight: 600;">${subIpa}</p>` : ``}
+        </div>
+        <div class="quiz-options">${optionsHtml}</div>
+      `;
+      const fb = document.getElementById('quiz-feedback-area');
+      if (fb) fb.innerHTML = '';
+    }
+
+    function submitQuizAnswer(chosenId, chosenIdx) {
+      if (quizAnswered || !currentQuiz) return;
+      quizAnswered = true;
+
+      const t = currentQuiz.target;
+      const isCorrect = chosenId === t.id;
+      appState.quizTotal += 1;
+      if (isCorrect) appState.quizCorrect += 1;
+
+      currentQuiz.options.forEach(function(opt, idx) {
+        const btn = document.getElementById('quiz-opt-' + idx);
+        if (!btn) return;
+        btn.disabled = true;
+        if (opt.id === t.id) {
+          btn.classList.add('is-correct');
+        } else if (idx === chosenIdx && !isCorrect) {
+          btn.classList.add('is-wrong');
+        }
+      });
+
+      const fb = document.getElementById('quiz-feedback-area');
+      if (fb) {
+        if (isCorrect) {
+          fb.innerHTML = `
+            <div class="quiz-feedback is-ok">
+              <p class="quiz-feedback-title">答對了，非常棒。</p>
+              <p>單字：${t.word}，中文：${t.zh}。</p>
+              <p>例句：${t.exEn} ${t.exZh}</p>
+            </div>
+          `;
+        } else {
+          markReviewAgain(t.id);
+          fb.innerHTML = `
+            <div class="quiz-feedback is-bad">
+              <p class="quiz-feedback-title">再想一下，這個字已幫你加入待複習清單。</p>
+              <p>正確答案：${t.word}，中文意思：${t.zh}。</p>
+              <p>提示詞性：${t.pos}，音標：${t.ipa}。</p>
+              <p>例句提示：${t.exEn}</p>
+              <p>中文翻譯：${t.exZh}</p>
+            </div>
+          `;
+        }
+      }
+
+      updateQuizScoreUI();
+      saveState();
+    }
+
+    async function initApp() {
+      populateCategorySelect();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.selectedCategory !== undefined) appState.selectedCategory = saved.selectedCategory;
+            if (typeof saved.onlyUnmastered === 'boolean') appState.onlyUnmastered = saved.onlyUnmastered;
+            if (typeof saved.globalMaskZh === 'boolean') appState.globalMaskZh = saved.globalMaskZh;
+            if (typeof saved.currentPage === 'number') appState.currentPage = saved.currentPage;
+            if (Array.isArray(saved.masteredIds)) appState.masteredIds = saved.masteredIds;
+            if (Array.isArray(saved.reviewIds)) appState.reviewIds = saved.reviewIds;
+            if (saved.quizMode === 'en-to-zh' || saved.quizMode === 'zh-to-en') appState.quizMode = saved.quizMode;
+            if (typeof saved.quizCorrect === 'number') appState.quizCorrect = saved.quizCorrect;
+            if (typeof saved.quizTotal === 'number') appState.quizTotal = saved.quizTotal;
+          }
+        } catch (e) {}
+      }
+
+      const sel = document.getElementById('category-select');
+      if (sel) sel.value = String(appState.selectedCategory);
+
+      const unmasteredBtn = document.getElementById('unmastered-toggle');
+      if (unmasteredBtn) {
+        unmasteredBtn.classList.toggle('is-active', appState.onlyUnmastered);
+        unmasteredBtn.setAttribute('aria-pressed', appState.onlyUnmastered ? 'true' : 'false');
+      }
+
+      const maskBtn = document.getElementById('global-mask-btn');
+      if (maskBtn) {
+        maskBtn.classList.toggle('is-active', appState.globalMaskZh);
+        maskBtn.setAttribute('aria-pressed', appState.globalMaskZh ? 'true' : 'false');
+      }
+
+      const btnEn = document.getElementById('mode-en-zh');
+      const btnZh = document.getElementById('mode-zh-en');
+      if (btnEn) btnEn.classList.toggle('is-active', appState.quizMode === 'en-to-zh');
+      if (btnZh) btnZh.classList.toggle('is-active', appState.quizMode === 'zh-to-en');
+
+      renderProgressPanel();
+      renderCards();
+      updateQuizScoreUI();
+      nextQuizQuestion();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
